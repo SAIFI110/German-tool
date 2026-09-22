@@ -39,13 +39,13 @@ export default function HomeHubPage() {
     {
       id: "kuendigung",
       title: "Kündigungsschreiben-Generator",
-      badge: "In Kürze verfügbar",
-      badgeColor: "bg-slate-100 text-slate-700 border-slate-300",
+      badge: "Jetzt Erstellen",
+      badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
       description:
         "Rechtssichere Kündigungsvorlagen für Arbeitsverträge mit automatischer Berechnung der gesetzlichen Kündigungsfristen (§ 622 BGB) als druckfertiges PDF.",
       href: "/kuendigungsschreiben-generator",
       icon: FileText,
-      highlight: false,
+      highlight: true,
       features: [
         "Fristenrechner nach § 622 BGB",
         "PDF-Export ohne Wasserzeichen",

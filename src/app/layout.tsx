@@ -68,9 +68,13 @@ export default function RootLayout({
   return (
     <html
       lang="de-DE"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 selection:bg-emerald-100 selection:text-emerald-900 font-sans overflow-x-hidden">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-slate-50 text-slate-900 selection:bg-emerald-100 selection:text-emerald-900 font-sans overflow-x-hidden"
+      >
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />

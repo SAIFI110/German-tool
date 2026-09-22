@@ -83,6 +83,7 @@ export default function BruttoNettoPage() {
     <div className="min-h-screen bg-slate-50/60 pb-16 overflow-x-hidden">
       {/* Inject JSON-LD */}
       <script
+        id="brutto-netto-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
       />
