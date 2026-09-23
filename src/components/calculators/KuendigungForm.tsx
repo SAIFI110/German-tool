@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { KuendigungData, Kuendigungsart } from "@/lib/types/kuendigung";
 import { calculateEarliestExitDate, formatGermanDate } from "@/lib/calculations/noticePeriodBGB";
 import { LetterPreview } from "./LetterPreview";
@@ -49,23 +49,37 @@ export function KuendigungForm() {
   const [useCustomExitDate, setUseCustomExitDate] = useState(false);
   const [mobileActiveTab, setMobileActiveTab] = useState<"form" | "preview">("form");
 
-  // Automatically recalculate earliest exit date when zugangsdatum or kuendigungsart changes
-  useEffect(() => {
-    if (!useCustomExitDate) {
-      const calculated = calculateEarliestExitDate(formData.zugangsdatum, formData.kuendigungsart);
-      setFormData((prev) => ({ ...prev, austrittsdatum: calculated }));
-    }
-  }, [formData.zugangsdatum, formData.kuendigungsart, useCustomExitDate]);
-
-  const updateField = (field: keyof KuendigungData, value: any) => {
+  const updateField = <K extends keyof KuendigungData>(field: K, value: KuendigungData[K]) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
+  const handleZugangsdatumChange = (dateStr: string) => {
+    setFormData((prev) => {
+      const next = { ...prev, zugangsdatum: dateStr };
+      if (!useCustomExitDate) {
+        next.austrittsdatum = calculateEarliestExitDate(dateStr, prev.kuendigungsart);
+      }
+      return next;
+    });
+  };
+
   const handleKuendigungsartChange = (art: Kuendigungsart) => {
-    updateField("kuendigungsart", art);
-    const calculated = calculateEarliestExitDate(formData.zugangsdatum, art);
-    updateField("austrittsdatum", calculated);
     setUseCustomExitDate(false);
+    const calculated = calculateEarliestExitDate(formData.zugangsdatum, art);
+    setFormData((prev) => ({
+      ...prev,
+      kuendigungsart: art,
+      austrittsdatum: calculated,
+    }));
+  };
+
+  const toggleCustomExitDate = () => {
+    const nextVal = !useCustomExitDate;
+    setUseCustomExitDate(nextVal);
+    if (!nextVal) {
+      const calculated = calculateEarliestExitDate(formData.zugangsdatum, formData.kuendigungsart);
+      updateField("austrittsdatum", calculated);
+    }
   };
 
   const earliestCalculated = calculateEarliestExitDate(formData.zugangsdatum, formData.kuendigungsart);
@@ -86,39 +100,39 @@ export function KuendigungForm() {
   };
 
   return (
-    <div className="space-y-8 w-full">
-      {/* Mobile Tab Switcher (< lg) */}
-      <div className="lg:hidden flex rounded-xl bg-slate-200/80 p-1 text-xs font-bold">
+    <div className="space-y-6 sm:space-y-8 w-full">
+      {/* Mobile Tab Switcher (< lg) - Sticky with backdrop blur */}
+      <div className="lg:hidden sticky top-16 z-30 flex rounded-2xl bg-slate-100/95 backdrop-blur-md p-1.5 text-xs font-bold border border-slate-200 shadow-sm">
         <button
           type="button"
           onClick={() => setMobileActiveTab("form")}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg transition-all ${
+          className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl transition-all duration-200 active:scale-95 ${
             mobileActiveTab === "form"
-              ? "bg-white text-slate-900 shadow-xs"
+              ? "bg-white text-emerald-950 font-bold shadow-xs ring-1 ring-slate-200/80"
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          <PenTool className="h-3.5 w-3.5" />
+          <PenTool className="h-4 w-4 text-emerald-600" />
           <span>Formular bearbeiten</span>
         </button>
         <button
           type="button"
           onClick={() => setMobileActiveTab("preview")}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg transition-all ${
+          className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl transition-all duration-200 active:scale-95 ${
             mobileActiveTab === "preview"
-              ? "bg-white text-slate-900 shadow-xs"
+              ? "bg-white text-emerald-950 font-bold shadow-xs ring-1 ring-slate-200/80"
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          <Eye className="h-3.5 w-3.5" />
+          <Eye className="h-4 w-4 text-emerald-600" />
           <span>Live-Vorschau &amp; PDF</span>
         </button>
       </div>
 
       {/* 2-Column Split Layout on Desktop */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* ================= LEFT COLUMN: Form Inputs (7 cols) ================= */}
-        <div className={`lg:col-span-7 space-y-6 ${mobileActiveTab === "preview" ? "hidden lg:block" : "block"}`}>
+        <div className={`lg:col-span-7 space-y-6 ${mobileActiveTab === "preview" ? "hidden lg:block" : "block animate-fadeIn"}`}>
           {/* Card 1: Absender & Empfänger */}
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -299,10 +313,9 @@ export function KuendigungForm() {
                 <input
                   type="date"
                   value={formData.zugangsdatum}
-                  onChange={(e) => updateField("zugangsdatum", e.target.value)}
+                  onChange={(e) => handleZugangsdatumChange(e.target.value)}
                   className="w-full mt-1.5 rounded-xl border border-slate-200 bg-white p-2.5 text-xs sm:text-sm font-semibold text-slate-800 shadow-xs focus:border-emerald-500 focus:outline-none"
                 />
-                <p className="text-[10px] text-slate-400 mt-1">Tag, an dem der Arbeitgeber das Schreiben erhält.</p>
               </div>
 
               <div>
@@ -310,7 +323,7 @@ export function KuendigungForm() {
                   <span>Austrittsdatum</span>
                   <button
                     type="button"
-                    onClick={() => setUseCustomExitDate(!useCustomExitDate)}
+                    onClick={toggleCustomExitDate}
                     className="text-[11px] text-emerald-700 hover:underline font-medium"
                   >
                     {useCustomExitDate ? "Gesetzlich berechnen" : "Manuell anpassen"}
@@ -365,7 +378,7 @@ export function KuendigungForm() {
                   onChange={(e) => updateField("hilfsweiseZumNaechstmoeglichen", e.target.checked)}
                   className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 h-4 w-4"
                 />
-                <span>Hilfsweise Kündigung zum nächstmöglichen Termin beifügen (Rechtssicherheits-Standard)</span>
+                <span>Hilfsweise Kündigung zum nächstmöglichen Termin beifügen</span>
               </label>
             </div>
           </section>
@@ -378,70 +391,58 @@ export function KuendigungForm() {
                   3
                 </span>
                 <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
-                  Rechtliche Klauseln &amp; Wünsche
+                  Klauseln &amp; Wünsche
                 </h2>
               </div>
             </div>
 
-            <div className="space-y-3">
-              <label className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors">
+            <div className="space-y-2.5">
+              <label className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors">
                 <input
                   type="checkbox"
                   checked={formData.arbeitszeugnis}
                   onChange={(e) => updateField("arbeitszeugnis", e.target.checked)}
-                  className="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 h-4 w-4"
+                  className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 h-4 w-4"
                 />
-                <div>
-                  <p className="text-xs font-bold text-slate-800">Qualifiziertes Arbeitszeugnis anfordern</p>
-                  <p className="text-[11px] text-slate-500">
-                    Gesetzlicher Anspruch nach § 109 GewO mit Beurteilung von Führung und Leistung.
-                  </p>
-                </div>
+                <span className="text-xs font-semibold text-slate-800">
+                  Qualifiziertes Arbeitszeugnis anfordern (§ 109 GewO)
+                </span>
               </label>
 
-              <label className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors">
+              <label className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors">
                 <input
                   type="checkbox"
                   checked={formData.resturlaub}
                   onChange={(e) => updateField("resturlaub", e.target.checked)}
-                  className="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 h-4 w-4"
+                  className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 h-4 w-4"
                 />
-                <div>
-                  <p className="text-xs font-bold text-slate-800">Resturlaub &amp; Überstundenausgleich geltend machen</p>
-                  <p className="text-[11px] text-slate-500">
-                    Verbleibende Urlaubstage gewähren oder finanziell abgelten lassen.
-                  </p>
-                </div>
+                <span className="text-xs font-semibold text-slate-800">
+                  Resturlaub &amp; Überstundenausgleich geltend machen
+                </span>
               </label>
 
-              <label className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors">
+              <label className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors">
                 <input
                   type="checkbox"
                   checked={formData.bestaetigung}
                   onChange={(e) => updateField("bestaetigung", e.target.checked)}
-                  className="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 h-4 w-4"
+                  className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 h-4 w-4"
                 />
-                <div>
-                  <p className="text-xs font-bold text-slate-800">Schriftliche Eingangsbestätigung fordern</p>
-                  <p className="text-[11px] text-slate-500">
-                    Fügt Bestätigungsbitte und optionalen Empfangs-Abschnitt am Briefende hinzu.
-                  </p>
-                </div>
+                <span className="text-xs font-semibold text-slate-800">
+                  Schriftliche Eingangsbestätigung fordern
+                </span>
               </label>
 
-              <label className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors">
+              <label className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors">
                 <input
                   type="checkbox"
                   checked={formData.freistellung}
                   onChange={(e) => updateField("freistellung", e.target.checked)}
-                  className="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 h-4 w-4"
+                  className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 h-4 w-4"
                 />
-                <div>
-                  <p className="text-xs font-bold text-slate-800">Bezahlte Freistellung erbitten (optional)</p>
-                  <p className="text-[11px] text-slate-500">
-                    Freistellung von der Arbeitspflicht unter Fortzahlung des regulären Gehalts.
-                  </p>
-                </div>
+                <span className="text-xs font-semibold text-slate-800">
+                  Bezahlte Freistellung erbitten (optional)
+                </span>
               </label>
             </div>
           </section>
@@ -451,7 +452,7 @@ export function KuendigungForm() {
         <div
           id="preview-section"
           className={`lg:col-span-5 lg:sticky lg:top-20 space-y-4 ${
-            mobileActiveTab === "form" ? "hidden lg:block" : "block"
+            mobileActiveTab === "form" ? "hidden lg:block" : "block animate-fadeIn"
           }`}
         >
           <LetterPreview data={formData} />

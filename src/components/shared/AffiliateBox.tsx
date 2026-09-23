@@ -1,4 +1,4 @@
-import { ArrowUpRight, Star, CheckCircle, Gift, TrendingUp, ShieldAlert } from "lucide-react";
+import { ArrowUpRight, CheckCircle, Gift } from "lucide-react";
 
 interface AffiliateBoxProps {
   category?: "girokonto" | "pkv" | "depot" | "kredit";

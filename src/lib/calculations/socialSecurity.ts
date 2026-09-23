@@ -76,7 +76,7 @@ export function calculateSocialSecurity(input: BruttoNettoInput, monthlyGross: n
     // Gesetzliche Pflegeversicherung
     // Sachsen-Sonderregelung: AG zahlt 1,3%, AN zahlt 2,7% Basis
     let pvBaseAN = isSachsen ? 0.027 : 0.02;
-    let pvBaseAG = isSachsen ? 0.013 : 0.02;
+    const pvBaseAG = isSachsen ? 0.013 : 0.02;
 
     if (!input.hatKinder && input.alter >= 23) {
       // Kinderlosenzuschlag (+0,6% für AN)

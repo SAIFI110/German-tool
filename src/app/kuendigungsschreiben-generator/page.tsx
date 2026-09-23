@@ -1,7 +1,5 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import { KuendigungForm } from "@/components/calculators/KuendigungForm";
-import { FileText, ShieldCheck, CheckCircle2, ChevronDown } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Kündigungsschreiben Generator 2026 – Arbeitsvertrag rechtssicher kündigen (PDF)",
@@ -63,12 +61,11 @@ export default function KuendigungPage() {
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900">
             Kündigungsschreiben-Generator
           </h1>
-          <p className="mt-1.5 text-xs sm:text-sm text-slate-500 max-w-xl mx-auto">
-            Erstelle in 2 Minuten ein rechtssicheres Kündigungsschreiben für deinen Arbeitsvertrag mit
-            automatischer Fristenberechnung.
+          <p className="mt-1.5 text-xs sm:text-sm text-slate-500">
+            Erstelle ein rechtssicheres Kündigungsschreiben nach § 622 BGB als druckfertiges PDF.
           </p>
           <div className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/60 rounded-full px-3 py-0.5">
-            <span>✓ § 622 BGB konform • 100% DSGVO-geschützt (Reine Browser-Berechnung)</span>
+            <span>✓ § 622 BGB konform • DSGVO-geschützt • Kostenloser PDF-Export</span>
           </div>
         </div>
       </section>
@@ -111,7 +108,7 @@ export default function KuendigungPage() {
                     </li>
                     <li>
                       <strong>Vertragliche Klauseln:</strong> Prüfe deinen Arbeitsvertrag: Manche Verträge binden Arbeitnehmer
-                      an längere Fristen (z.B. "3 Monate zum Quartalsende").
+                      an längere Fristen (z.B. &quot;3 Monate zum Quartalsende&quot;).
                     </li>
                   </ul>
                 </div>

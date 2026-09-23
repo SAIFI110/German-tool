@@ -2,8 +2,7 @@ import { Metadata } from "next";
 import { BruttoNettoForm } from "@/components/calculators/BruttoNettoForm";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
-import { Calculator } from "lucide-react";
-import Link from "next/link";
+
 
 export const metadata: Metadata = {
   title: "Brutto-Netto-Rechner 2026 – Gehaltsrechner Deutschland (Aktuell)",

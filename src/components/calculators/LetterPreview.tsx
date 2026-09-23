@@ -82,7 +82,7 @@ ${data.vorname} ${data.nachname}`;
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 rounded-xl bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-semibold transition-all text-slate-200"
+            className="inline-flex items-center gap-1 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 px-2.5 py-1.5 text-xs font-semibold transition-all duration-150 text-slate-200"
             title="Text in die Zwischenablage kopieren"
           >
             {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
@@ -92,7 +92,7 @@ ${data.vorname} ${data.nachname}`;
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-1 rounded-xl bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-semibold transition-all text-slate-200"
+            className="inline-flex items-center gap-1 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 px-2.5 py-1.5 text-xs font-semibold transition-all duration-150 text-slate-200"
             title="Direkt drucken"
           >
             <Printer className="h-3.5 w-3.5" />
@@ -102,7 +102,7 @@ ${data.vorname} ${data.nachname}`;
           <button
             type="button"
             onClick={handleDownloadPDF}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-all active:scale-95"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:shadow-md hover:shadow-emerald-500/25 transition-all active:scale-95 duration-150"
             title="PDF herunterladen"
           >
             <Download className="h-3.5 w-3.5" />
@@ -114,7 +114,7 @@ ${data.vorname} ${data.nachname}`;
       {/* DIN 5008 Paper Sheet Preview */}
       <div
         id="letter-paper-preview"
-        className="relative bg-white rounded-2xl border border-slate-200/90 shadow-md p-6 sm:p-8 md:p-10 font-sans text-xs sm:text-sm text-slate-800 leading-relaxed min-h-[580px]"
+        className="relative bg-white rounded-2xl border border-slate-200/90 shadow-md p-4 sm:p-8 md:p-10 font-sans text-xs sm:text-sm text-slate-800 leading-relaxed min-h-[520px] sm:min-h-[580px] break-words max-w-full overflow-hidden"
       >
         {/* Subtle folding marks (DIN 5008 Faltmarken) */}
         <div className="absolute left-1.5 top-[105px] w-2 h-[1px] bg-slate-300 pointer-events-none hidden sm:block" />

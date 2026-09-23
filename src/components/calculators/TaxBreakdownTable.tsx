@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CalculationResult } from "@/lib/types/calculator";
 import { formatEuro } from "@/lib/utils";
-import { Printer, Copy, Check, Info, Calendar } from "lucide-react";
+import { Printer, Copy, Check, Info } from "lucide-react";
 
 interface TaxBreakdownTableProps {
   result: CalculationResult;

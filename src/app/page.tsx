@@ -55,33 +55,33 @@ export default function HomeHubPage() {
     {
       id: "firmenwagen",
       title: "Firmenwagen-Rechner (1%-Regel)",
-      badge: "In Kürze verfügbar",
-      badgeColor: "bg-slate-100 text-slate-700 border-slate-300",
+      badge: "Jetzt Berechnen",
+      badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
       description:
         "Ermittle den geldwerten Vorteil deines Dienstwagens nach der 1%-Pauschale, 0,5%-Hybridregelung oder 0,25%-Elektroautoförderung inklusive Fahrtenbuch-Vergleich.",
       href: "/firmenwagen-rechner",
       icon: Car,
-      highlight: false,
+      highlight: true,
       features: [
-        "1% Verbrenner & 0,25% E-Auto",
-        "Entfernungspauschale Wohnung-Arbeit",
+        "1% Verbrenner & 0,25% E-Auto (bis 95k)",
+        "Entfernungspauschale & 0,002% Home-Office",
         "Nettolohn-Auswirkung in Echtzeit",
       ],
     },
     {
       id: "stundenlohn",
       title: "Stundenlohn- & Überstundenrechner",
-      badge: "In Kürze verfügbar",
-      badgeColor: "bg-slate-100 text-slate-700 border-slate-300",
+      badge: "Jetzt Berechnen",
+      badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
       description:
         "Rechne dein Monatsgehalt in einen exakten Stundensatz um und berechne Überstundenzuschläge, Nacht- sowie Sonntagszuschläge steuerfrei.",
       href: "/stundenlohn-rechner",
       icon: Clock,
-      highlight: false,
+      highlight: true,
       features: [
-        "Ermittlung des echten Stundenlohns",
-        "Steuerfreie Nacht- & Feiertagszuschläge",
-        "Teilzeit- & Gleitzeitrechner",
+        "Ermittlung des echten Stundenlohns (BAG)",
+        "Steuerfreie Nacht- & Feiertagszuschläge § 3b",
+        "Mindestlohn-Check & Überstunden-Netto",
       ],
     },
   ];
@@ -91,7 +91,7 @@ export default function HomeHubPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white via-slate-50 to-slate-100/70 pt-8 sm:pt-12 pb-10 sm:pb-16">
         <div className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] sm:text-xs font-bold text-emerald-800 shadow-2xs mb-3 sm:mb-4">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-[11px] sm:text-xs font-bold text-emerald-800 shadow-2xs mb-3 sm:mb-4 animate-float">
             <Sparkles className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
             <span>Finanz- &amp; Karriereportal für Deutschland (DACH)</span>
           </div>
@@ -111,11 +111,11 @@ export default function HomeHubPage() {
           <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/brutto-netto-rechner"
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-emerald-700/25 hover:bg-emerald-800 transition-all hover:scale-[1.02]"
+              className="group inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-emerald-700/25 hover:bg-emerald-800 transition-all hover:scale-[1.02] active:scale-95 duration-200"
             >
               <Calculator className="h-4 w-4" />
               <span>Zum Brutto-Netto-Rechner 2026</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
 
@@ -140,16 +140,16 @@ export default function HomeHubPage() {
             return (
               <div
                 key={tool.id}
-                className={`relative flex flex-col justify-between rounded-2xl sm:rounded-3xl border p-4 sm:p-6 lg:p-8 transition-all duration-200 ${
+                className={`group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl border p-4 sm:p-6 lg:p-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl ${
                   tool.highlight
-                    ? "border-emerald-300 bg-white shadow-xl shadow-emerald-900/5 ring-1 ring-emerald-400/30"
-                    : "border-slate-200 bg-white shadow-xs hover:border-slate-300 hover:shadow-md"
+                    ? "border-emerald-200 bg-white shadow-md shadow-emerald-900/5 ring-1 ring-emerald-400/20 hover:border-emerald-400 hover:ring-emerald-400/40"
+                    : "border-slate-200 bg-white shadow-xs hover:border-slate-300"
                 }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-3 sm:mb-4">
                     <div
-                      className={`flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl ${
+                      className={`flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl transition-transform duration-300 group-hover:scale-105 ${
                         tool.highlight
                           ? "bg-emerald-600 text-white shadow-md shadow-emerald-700/20"
                           : "bg-slate-100 text-slate-700"
@@ -158,13 +158,15 @@ export default function HomeHubPage() {
                       <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                     </div>
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] sm:text-xs font-bold ${tool.badgeColor}`}
+                      className={`rounded-full border px-2.5 py-0.5 text-[11px] sm:text-xs font-bold transition-transform duration-200 group-hover:scale-105 ${tool.badgeColor}`}
                     >
                       {tool.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-base sm:text-xl font-bold text-slate-900">{tool.title}</h3>
+                  <h3 className="text-base sm:text-xl font-bold text-slate-900 group-hover:text-emerald-950 transition-colors">
+                    {tool.title}
+                  </h3>
                   <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {tool.description}
                   </p>
@@ -189,14 +191,14 @@ export default function HomeHubPage() {
                 <div className="mt-5 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-100">
                   <Link
                     href={tool.href}
-                    className={`inline-flex w-full items-center justify-center gap-2 rounded-xl py-2.5 sm:py-3 px-4 text-xs sm:text-sm font-bold transition-all ${
+                    className={`inline-flex w-full items-center justify-center gap-2 rounded-xl py-2.5 sm:py-3 px-4 text-xs sm:text-sm font-bold transition-all duration-200 active:scale-98 ${
                       tool.highlight
-                        ? "bg-emerald-700 text-white hover:bg-emerald-800 shadow-sm"
+                        ? "bg-emerald-700 text-white hover:bg-emerald-800 shadow-sm hover:shadow-md hover:shadow-emerald-700/20"
                         : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                     }`}
                   >
                     <span>Tool öffnen</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                 </div>
               </div>

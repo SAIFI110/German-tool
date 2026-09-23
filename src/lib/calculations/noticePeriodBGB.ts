@@ -35,7 +35,6 @@ export function calculateEarliestExitDate(
 
     const year = minExitDate.getFullYear();
     const month = minExitDate.getMonth(); // 0-indexed
-    const day = minExitDate.getDate();
 
     // 15th of the current month
     const fifteenthThisMonth = new Date(year, month, 15);
