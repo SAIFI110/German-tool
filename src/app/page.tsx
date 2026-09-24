@@ -7,10 +7,11 @@ import {
   Clock,
   ArrowRight,
   CheckCircle2,
-  Sparkles,
+  TrendingUp,
 } from "lucide-react";
 import { TrustBadgeBar } from "@/components/shared/TrustBadge";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
+import { LiveHeroCalculator } from "@/components/home/LiveHeroCalculator";
 
 export const metadata: Metadata = {
   title: "Gehalt & Karriere Tools – Kostenlose Finanzrechner für Deutschland 2026",
@@ -23,15 +24,16 @@ export default function HomeHubPage() {
     {
       id: "brutto-netto",
       title: "Brutto-Netto-Rechner 2026",
-      badge: "Jetzt Berechnen",
+      badge: "Beliebt",
       badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+      kpiTag: "Ø 61% Nettoquote",
       description:
         "Berechne dein exaktes monatliches und jährliches Nettogehalt nach den neuesten Werten für Grundfreibetrag, Lohnsteuer, Krankenkassensätze und Pflegeversicherung.",
       href: "/brutto-netto-rechner",
       icon: Calculator,
       highlight: true,
       features: [
-        "Steuerklassen 1 bis 6",
+        "Steuerklassen 1 bis 6 & Freibeträge",
         "Neueste 2026 Beitragsbemessungsgrenzen",
         "Interaktive SVG-Grafik & Abzugstabelle",
       ],
@@ -39,13 +41,14 @@ export default function HomeHubPage() {
     {
       id: "kuendigung",
       title: "Kündigungsschreiben-Generator",
-      badge: "Jetzt Erstellen",
-      badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+      badge: "Rechtssicher",
+      badgeColor: "bg-blue-100 text-blue-800 border-blue-200",
+      kpiTag: "DIN 5008 PDF-Export",
       description:
         "Rechtssichere Kündigungsvorlagen für Arbeitsverträge mit automatischer Berechnung der gesetzlichen Kündigungsfristen (§ 622 BGB) als druckfertiges PDF.",
       href: "/kuendigungsschreiben-generator",
       icon: FileText,
-      highlight: true,
+      highlight: false,
       features: [
         "Fristenrechner nach § 622 BGB",
         "PDF-Export ohne Wasserzeichen",
@@ -55,13 +58,14 @@ export default function HomeHubPage() {
     {
       id: "firmenwagen",
       title: "Firmenwagen-Rechner (1%-Regel)",
-      badge: "Jetzt Berechnen",
-      badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+      badge: "Wachstumschance",
+      badgeColor: "bg-teal-100 text-teal-800 border-teal-200",
+      kpiTag: "0,25% E-Auto bis 95k",
       description:
         "Ermittle den geldwerten Vorteil deines Dienstwagens nach der 1%-Pauschale, 0,5%-Hybridregelung oder 0,25%-Elektroautoförderung inklusive Fahrtenbuch-Vergleich.",
       href: "/firmenwagen-rechner",
       icon: Car,
-      highlight: true,
+      highlight: false,
       features: [
         "1% Verbrenner & 0,25% E-Auto (bis 95k)",
         "Entfernungspauschale & 0,002% Home-Office",
@@ -71,13 +75,14 @@ export default function HomeHubPage() {
     {
       id: "stundenlohn",
       title: "Stundenlohn- & Überstundenrechner",
-      badge: "Jetzt Berechnen",
-      badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+      badge: "Neu 2026",
+      badgeColor: "bg-amber-100 text-amber-800 border-amber-200",
+      kpiTag: "Mindestlohn 12,82 €",
       description:
         "Rechne dein Monatsgehalt in einen exakten Stundensatz um und berechne Überstundenzuschläge, Nacht- sowie Sonntagszuschläge steuerfrei.",
       href: "/stundenlohn-rechner",
       icon: Clock,
-      highlight: true,
+      highlight: false,
       features: [
         "Ermittlung des echten Stundenlohns (BAG)",
         "Steuerfreie Nacht- & Feiertagszuschläge § 3b",
@@ -87,115 +92,148 @@ export default function HomeHubPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50/60 pb-16 sm:pb-20 overflow-x-hidden">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white via-slate-50 to-slate-100/70 pt-8 sm:pt-12 pb-10 sm:pb-16">
-        <div className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-[11px] sm:text-xs font-bold text-emerald-800 shadow-2xs mb-3 sm:mb-4 animate-float">
-            <Sparkles className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-            <span>Finanz- &amp; Karriereportal für Deutschland (DACH)</span>
+    <div className="min-h-screen bg-slate-50/50 pb-16 sm:pb-24 overflow-x-hidden">
+      {/* Radiant Light Fintech Hero Section */}
+      <section className="relative overflow-hidden bg-radiant-mesh pt-8 sm:pt-14 pb-12 sm:pb-20 border-b border-slate-200/80">
+        {/* Soft Ambient Mesh Glow */}
+        <div className="hero-mesh-glow" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Hero Column: Copy & Trust (7 cols) */}
+            <div className="lg:col-span-7 text-center lg:text-left space-y-4 sm:space-y-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/90 bg-emerald-50/90 px-3.5 py-1 text-xs font-bold text-emerald-800 shadow-2xs animate-float">
+                <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Finanz- &amp; Karriereportal für Deutschland (DACH 2026)</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.12]">
+                Gehalt, Steuern &amp; Recht. <br />
+                <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 bg-clip-text text-transparent">
+                  Präzise auf den Cent berechnet.
+                </span>
+              </h1>
+
+              <p className="max-w-xl text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed mx-auto lg:mx-0">
+                Kostenlose, bankenunabhängige Online-Rechner für Arbeitnehmer und Fachkräfte in Deutschland.
+                Berechne dein Gehalt 2026, optimiere Lohnsteuerabzüge und erstelle rechtssichere Dokumente in Sekunden.
+              </p>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                <Link
+                  href="/brutto-netto-rechner"
+                  className="group inline-flex items-center gap-2 rounded-2xl bg-emerald-700 hover:bg-emerald-800 px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-emerald-700/25 transition-all duration-200 hover:scale-[1.02] active:scale-95"
+                >
+                  <Calculator className="h-4 w-4" />
+                  <span>Zum Brutto-Netto-Rechner 2026</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+
+                <a
+                  href="#tools-directory"
+                  className="inline-flex items-center gap-1.5 rounded-2xl bg-white/90 hover:bg-white border border-slate-200 px-5 py-3.5 text-xs sm:text-sm font-bold text-slate-700 shadow-xs hover:border-slate-300 transition-all duration-200 active:scale-95"
+                >
+                  <span>Alle 4 Tools entdecken</span>
+                </a>
+              </div>
+
+              {/* 3 Quick Trust Micro-Cards */}
+              <div className="pt-3 grid grid-cols-3 gap-2 text-left max-w-lg mx-auto lg:mx-0">
+                <div className="rounded-xl border border-slate-200/70 bg-white/80 p-2.5 shadow-2xs">
+                  <span className="text-[10px] text-slate-500 font-semibold block">Gesetzgebung</span>
+                  <span className="text-xs font-bold text-slate-900 block mt-0.5">BMF 2026 verifiziert</span>
+                </div>
+                <div className="rounded-xl border border-slate-200/70 bg-white/80 p-2.5 shadow-2xs">
+                  <span className="text-[10px] text-slate-500 font-semibold block">Datenschutz</span>
+                  <span className="text-xs font-bold text-emerald-800 block mt-0.5">100% DSGVO Browser</span>
+                </div>
+                <div className="rounded-xl border border-slate-200/70 bg-white/80 p-2.5 shadow-2xs">
+                  <span className="text-[10px] text-slate-500 font-semibold block">Nutzung</span>
+                  <span className="text-xs font-bold text-slate-900 block mt-0.5">100% Kostenlos</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Hero Column: Interactive Live Salary Calculator (5 cols) */}
+            <div className="lg:col-span-5">
+              <LiveHeroCalculator />
+            </div>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-tight">
-            Gehalt, Steuern &amp; Recht. <br />
-            <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 bg-clip-text text-transparent">
-              Präzise auf den Cent berechnet.
-            </span>
-          </h1>
-
-          <p className="mx-auto mt-3 sm:mt-4 max-w-2xl text-xs sm:text-base md:text-lg text-slate-600 leading-relaxed">
-            Kostenlose, datenschutzkonforme Online-Tools für Arbeitnehmer und Fachkräfte in Deutschland.
-            Berechne dein Gehalt 2026, Steuern, Sozialabgaben und plane deine nächsten Karriereschritte.
-          </p>
-
-          <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/brutto-netto-rechner"
-              className="group inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-emerald-700/25 hover:bg-emerald-800 transition-all hover:scale-[1.02] active:scale-95 duration-200"
-            >
-              <Calculator className="h-4 w-4" />
-              <span>Zum Brutto-Netto-Rechner 2026</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
+          {/* Trust Badge Bar */}
+          <div className="mt-10 sm:mt-14">
+            <TrustBadgeBar />
           </div>
-
-          <TrustBadgeBar />
         </div>
       </section>
 
       {/* Main Tool Directory Grid */}
-      <main className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-8 pt-8 sm:pt-12">
-        <div className="text-center mb-6 sm:mb-10">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
+      <main id="tools-directory" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-0.5 text-[11px] font-bold text-slate-600 shadow-2xs mb-2">
+            <TrendingUp className="h-3 w-3 text-emerald-600" />
+            <span>Finanzsuite für Arbeitnehmer</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">
             Unsere Rechner &amp; Generatoren
           </h2>
-          <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-500">
-            Wähle das passende Tool für deine finanzielle oder berufliche Fragestellung
+          <p className="mt-2 text-xs sm:text-sm text-slate-600">
+            Wähle das passende Tool für deine Gehaltsberechnung, Fristen oder Steueroptimierung
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
           {tools.map((tool) => {
             const Icon = tool.icon;
             return (
               <div
                 key={tool.id}
-                className={`group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl border p-4 sm:p-6 lg:p-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl ${
-                  tool.highlight
-                    ? "border-emerald-200 bg-white shadow-md shadow-emerald-900/5 ring-1 ring-emerald-400/20 hover:border-emerald-400 hover:ring-emerald-400/40"
-                    : "border-slate-200 bg-white shadow-xs hover:border-slate-300"
-                }`}
+                className="group relative flex flex-col justify-between rounded-3xl glass-card glass-card-hover p-5 sm:p-7 transition-all duration-300 shadow-xs hover:shadow-xl"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-3 mb-3 sm:mb-4">
-                    <div
-                      className={`flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl transition-transform duration-300 group-hover:scale-105 ${
-                        tool.highlight
-                          ? "bg-emerald-600 text-white shadow-md shadow-emerald-700/20"
-                          : "bg-slate-100 text-slate-700"
-                      }`}
-                    >
-                      <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                  {/* Top Bar: Icon, Title & KPI tag */}
+                  <div className="flex items-start justify-between gap-3 mb-4">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-700/20 transition-transform duration-300 group-hover:scale-105">
+                      <Icon className="h-6 w-6" />
                     </div>
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] sm:text-xs font-bold transition-transform duration-200 group-hover:scale-105 ${tool.badgeColor}`}
-                    >
-                      {tool.badge}
-                    </span>
+
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                        {tool.kpiTag}
+                      </span>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition-transform duration-200 group-hover:scale-105 ${tool.badgeColor}`}
+                      >
+                        {tool.badge}
+                      </span>
+                    </div>
                   </div>
 
-                  <h3 className="text-base sm:text-xl font-bold text-slate-900 group-hover:text-emerald-950 transition-colors">
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-emerald-950 transition-colors">
                     {tool.title}
                   </h3>
-                  <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {tool.description}
                   </p>
 
-                  <ul className="mt-3 sm:mt-4 space-y-1 sm:space-y-1.5 border-t border-slate-100 pt-3">
+                  <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3.5">
                     {tool.features.map((feat, idx) => (
                       <li
                         key={idx}
                         className="flex items-center gap-2 text-xs text-slate-700 font-medium"
                       >
-                        <CheckCircle2
-                          className={`h-3.5 w-3.5 shrink-0 ${
-                            tool.highlight ? "text-emerald-600" : "text-slate-400"
-                          }`}
-                        />
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
                         <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-5 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-100">
+                <div className="mt-6 pt-4 border-t border-slate-100">
                   <Link
                     href={tool.href}
-                    className={`inline-flex w-full items-center justify-center gap-2 rounded-xl py-2.5 sm:py-3 px-4 text-xs sm:text-sm font-bold transition-all duration-200 active:scale-98 ${
-                      tool.highlight
-                        ? "bg-emerald-700 text-white hover:bg-emerald-800 shadow-sm hover:shadow-md hover:shadow-emerald-700/20"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                    }`}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl py-3 px-4 text-xs sm:text-sm font-bold bg-slate-900 hover:bg-emerald-700 text-white shadow-sm transition-all duration-200 active:scale-98"
                   >
                     <span>Tool öffnen</span>
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -207,7 +245,7 @@ export default function HomeHubPage() {
         </div>
 
         {/* Featured Callout */}
-        <div className="mt-10 sm:mt-14">
+        <div className="mt-12 sm:mt-16">
           <AffiliateBox
             variant="banner"
             category="girokonto"

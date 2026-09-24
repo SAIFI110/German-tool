@@ -98,10 +98,18 @@ export function Navbar() {
 
         {/* Right Action / Mobile menu button */}
         <div className="flex items-center gap-2">
-          <div className="hidden sm:flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/70 px-2.5 py-1 text-xs font-medium text-emerald-800">
+          <div className="hidden md:flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/80 px-2.5 py-1 text-xs font-medium text-emerald-800">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
             <span>2026 BMF</span>
           </div>
+
+          <Link
+            href="/brutto-netto-rechner"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all duration-150 active:scale-95"
+          >
+            <Calculator className="h-3.5 w-3.5" />
+            <span>Rechner starten</span>
+          </Link>
 
           <button
             type="button"
