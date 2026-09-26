@@ -154,7 +154,7 @@ export function LiveHeroCalculator() {
       {/* CTA Button */}
       <div className="mt-4">
         <Link
-          href={`/brutto-netto-rechner?brutto=${brutto}`}
+          href="/brutto-netto-rechner"
           className="group flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 py-3 px-4 text-xs sm:text-sm font-bold text-white shadow-md shadow-emerald-700/25 transition-all duration-200 active:scale-98"
         >
           <Sparkles className="h-4 w-4" />
