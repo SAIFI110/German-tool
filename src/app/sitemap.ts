@@ -1,7 +1,8 @@
 import { MetadataRoute } from "next";
+import { legalConfig } from "@/lib/config/legal";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://gehalt-karriere-tools.de";
+  const baseUrl = (legalConfig.siteUrl || "https://gehalt-karriere-tools.de").replace(/\/$/, "");
 
   return [
     {
