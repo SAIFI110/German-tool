@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { legalConfig } from "@/lib/config/legal";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = (legalConfig.siteUrl || "https://gehalt-karriere-tools.de").replace(/\/$/, "");
+  const baseUrl = (legalConfig.siteUrl || "https://bruttos.de").replace(/\/$/, "");
 
   return {
     rules: {

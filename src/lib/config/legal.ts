@@ -41,7 +41,7 @@ const isConfigured = Boolean(
 
 export const legalConfig: LegalConfig = {
   siteName: process.env.NEXT_PUBLIC_SITE_NAME || "Gehalt & Karriere Tools Hub",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://gehalt-karriere-tools.de",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://bruttos.de",
   companyName,
   legalForm: process.env.NEXT_PUBLIC_LEGAL_FORM || "GmbH",
   representative,

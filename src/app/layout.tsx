@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gehalt-karriere-tools.de"),
+  metadataBase: new URL("https://bruttos.de"),
   title: {
     default: "Gehalt & Karriere Tools – Finanz- & Lohnsteuerrechner Deutschland 2026",
     template: "%s | Gehalt & Karriere Tools",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: "Gehalt & Karriere Tools – Rechner & Generatoren 2026",
     description:
       "Präzise Berechnung von Gehalt, Steuern und Sozialabgaben nach deutschem Recht 2026.",
-    url: "https://gehalt-karriere-tools.de",
+    url: "https://bruttos.de",
     siteName: "Gehalt & Karriere Tools",
     locale: "de_DE",
     type: "website",
