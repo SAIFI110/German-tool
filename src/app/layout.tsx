@@ -73,7 +73,6 @@ export default function RootLayout({
     >
       <head>
         <meta name="google-site-verification" content="google39e8cf9e9fcb605f" />
-        <meta name="google-site-verification" content="google39e8cf9e9fcb605f.html" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6659313689857906"

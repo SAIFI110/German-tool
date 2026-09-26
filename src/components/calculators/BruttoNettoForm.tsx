@@ -194,20 +194,50 @@ function QuickComparisonTable({
   );
 }
 
-export function BruttoNettoForm() {
-  const [bruttoBetrag, setBruttoBetrag] = useState<number>(4150);
-  const [zeitraum, setZeitraum] = useState<Abrechnungszeitraum>("monat");
-  const [steuerklasse, setSteuerklasse] = useState<Steuerklasse>(1);
-  const [bundesland, setBundesland] = useState<Bundesland>("Nordrhein-Westfalen");
-  const [kirchensteuer, setKirchensteuer] = useState<boolean>(false);
-  const [alter, setAlter] = useState<number>(30);
-  const [hatKinder, setHatKinder] = useState<boolean>(false);
-  const [kinderAnzahl, setKinderAnzahl] = useState<number>(0);
+export interface BruttoNettoFormProps {
+  initialBrutto?: number;
+  initialZeitraum?: Abrechnungszeitraum;
+  initialSteuerklasse?: Steuerklasse;
+  initialBundesland?: Bundesland;
+  initialKirchensteuer?: boolean;
+  initialAlter?: number;
+  initialHatKinder?: boolean;
+  initialKinderAnzahl?: number;
+  initialKrankenversicherung?: KrankenversicherungType;
+  initialKvZusatzbeitrag?: number;
+  initialPkvMonatsbeitrag?: number;
+  initialSteuerfreibetragMonat?: number;
+  customPresets?: { label: string; amount: number }[];
+}
+
+export function BruttoNettoForm({
+  initialBrutto = 4150,
+  initialZeitraum = "monat",
+  initialSteuerklasse = 1,
+  initialBundesland = "Nordrhein-Westfalen",
+  initialKirchensteuer = false,
+  initialAlter = 30,
+  initialHatKinder = false,
+  initialKinderAnzahl = 0,
+  initialKrankenversicherung = "gesetzlich",
+  initialKvZusatzbeitrag = 2.5,
+  initialPkvMonatsbeitrag = 450,
+  initialSteuerfreibetragMonat = 0,
+  customPresets,
+}: BruttoNettoFormProps = {}) {
+  const [bruttoBetrag, setBruttoBetrag] = useState<number>(initialBrutto);
+  const [zeitraum, setZeitraum] = useState<Abrechnungszeitraum>(initialZeitraum);
+  const [steuerklasse, setSteuerklasse] = useState<Steuerklasse>(initialSteuerklasse);
+  const [bundesland, setBundesland] = useState<Bundesland>(initialBundesland);
+  const [kirchensteuer, setKirchensteuer] = useState<boolean>(initialKirchensteuer);
+  const [alter, setAlter] = useState<number>(initialAlter);
+  const [hatKinder, setHatKinder] = useState<boolean>(initialHatKinder);
+  const [kinderAnzahl, setKinderAnzahl] = useState<number>(initialKinderAnzahl);
   const [krankenversicherung, setKrankenversicherung] =
-    useState<KrankenversicherungType>("gesetzlich");
-  const [kvZusatzbeitrag, setKvZusatzbeitrag] = useState<number>(2.5);
-  const [pkvMonatsbeitrag, setPkvMonatsbeitrag] = useState<number>(450);
-  const [steuerfreibetragMonat, setSteuerfreibetragMonat] = useState<number>(0);
+    useState<KrankenversicherungType>(initialKrankenversicherung);
+  const [kvZusatzbeitrag, setKvZusatzbeitrag] = useState<number>(initialKvZusatzbeitrag);
+  const [pkvMonatsbeitrag, setPkvMonatsbeitrag] = useState<number>(initialPkvMonatsbeitrag);
+  const [steuerfreibetragMonat, setSteuerfreibetragMonat] = useState<number>(initialSteuerfreibetragMonat);
 
   // Compute live result
   const calculationResult = useMemo(() => {
@@ -245,18 +275,18 @@ export function BruttoNettoForm() {
   ]);
 
   const handleReset = () => {
-    setBruttoBetrag(4150);
-    setZeitraum("monat");
-    setSteuerklasse(1);
-    setBundesland("Nordrhein-Westfalen");
-    setKirchensteuer(false);
-    setAlter(30);
-    setHatKinder(false);
-    setKinderAnzahl(0);
-    setKrankenversicherung("gesetzlich");
-    setKvZusatzbeitrag(2.5);
-    setPkvMonatsbeitrag(450);
-    setSteuerfreibetragMonat(0);
+    setBruttoBetrag(initialBrutto);
+    setZeitraum(initialZeitraum);
+    setSteuerklasse(initialSteuerklasse);
+    setBundesland(initialBundesland);
+    setKirchensteuer(initialKirchensteuer);
+    setAlter(initialAlter);
+    setHatKinder(initialHatKinder);
+    setKinderAnzahl(initialKinderAnzahl);
+    setKrankenversicherung(initialKrankenversicherung);
+    setKvZusatzbeitrag(initialKvZusatzbeitrag);
+    setPkvMonatsbeitrag(initialPkvMonatsbeitrag);
+    setSteuerfreibetragMonat(initialSteuerfreibetragMonat);
   };
 
   const isMonat = zeitraum === "monat";
@@ -342,7 +372,7 @@ export function BruttoNettoForm() {
                   value={bruttoBetrag || ""}
                   onChange={(e) => setBruttoBetrag(Number(e.target.value))}
                   className="w-full rounded-xl border border-slate-200 bg-slate-50/40 py-2.5 pl-4 pr-24 text-2xl font-extrabold text-slate-900 shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:outline-none transition-all"
-                  placeholder="4150"
+                  placeholder={String(initialBrutto)}
                 />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 pointer-events-none">
                   € / {isMonat ? "Monat" : "Jahr"}
@@ -351,7 +381,7 @@ export function BruttoNettoForm() {
 
               {/* Minimal Presets */}
               <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                {PRESETS.map((p) => {
+                {(customPresets || PRESETS).map((p) => {
                   const val = isMonat ? p.amount : p.amount * 12;
                   const isActive = bruttoBetrag === val;
                   return (
@@ -365,7 +395,7 @@ export function BruttoNettoForm() {
                           : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                       }`}
                     >
-                      {formatEuro(val, 0)}
+                      {p.label || formatEuro(val, 0)}
                     </button>
                   );
                 })}

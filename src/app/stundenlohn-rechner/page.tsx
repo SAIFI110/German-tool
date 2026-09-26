@@ -38,9 +38,9 @@ const FAQ_LIST: FAQItem[] = [
       "Steuerfrei sind: Nachtarbeit (20:00 bis 06:00 Uhr) mit bis zu 25 % (bzw. 40 % für Kernnacht); Sonntagsarbeit mit bis zu 50 %; gesetzliche Feiertage mit bis zu 125 %; und an besonderen Feiertagen (1. Mai, 24.12. ab 14 Uhr, 25. und 26.12.) bis zu 150 %.",
   },
   {
-    question: "Wie hoch ist der gesetzliche Mindestlohn 2026 in Deutschland?",
+    question: "Wie wird der Mindestlohn von 12,82 € im Stundenlohnrechner geprüft?",
     answer:
-      "Der bundesweite gesetzliche Mindestlohn liegt 2026 bei 12,82 Euro brutto je Zeitstunde. Dieser Betrag darf von keinem Arbeitgeber unterschritten werden.",
+      "Der Rechner vergleicht deinen ermittelten Grundstundenlohn automatisch mit der gesetzlichen Lohnuntergrenze von 12,82 Euro brutto für das Jahr 2026. Liegt dein Stundensatz darunter, weist das Tool die Unterschreitung sofort transparent aus.",
   },
   {
     question: "Was ist der Unterschied zwischen Grundstundenlohn und effektivem Stundenlohn?",

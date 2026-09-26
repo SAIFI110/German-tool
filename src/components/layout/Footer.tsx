@@ -72,6 +72,49 @@ export function Footer() {
                   Stundenlohn- &amp; Überstundenrechner
                 </Link>
               </li>
+              <li className="pt-2 border-t border-slate-800 text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
+                Gehalts-Checks
+              </li>
+              <li>
+                <Link
+                  href="/mindestlohn-rechner"
+                  className="hover:text-emerald-400 transition-colors text-slate-400 text-xs"
+                >
+                  Mindestlohn-Rechner (12,82 €)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/steuerklasse-1-rechner"
+                  className="hover:text-emerald-400 transition-colors text-slate-400 text-xs"
+                >
+                  Steuerklasse 1 Rechner
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/steuerklasse-3-rechner"
+                  className="hover:text-emerald-400 transition-colors text-slate-400 text-xs"
+                >
+                  Steuerklasse 3 Rechner
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/brutto-netto-3000-euro"
+                  className="hover:text-emerald-400 transition-colors text-slate-400 text-xs"
+                >
+                  3.000 € Brutto Netto
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/brutto-netto-4000-euro"
+                  className="hover:text-emerald-400 transition-colors text-slate-400 text-xs"
+                >
+                  4.000 € Brutto Netto
+                </Link>
+              </li>
             </ul>
           </div>
 
