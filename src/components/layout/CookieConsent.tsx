@@ -11,9 +11,21 @@ export function CookieConsent() {
     // Check if user already consented
     const consent = localStorage.getItem("dach-cookie-consent");
     if (!consent) {
-      // Small delay for smooth entry
-      const timer = setTimeout(() => setIsVisible(true), 800);
-      return () => clearTimeout(timer);
+      // Defer banner until idle so it never impacts FCP / LCP
+      if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+        const handle = (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(
+          () => setIsVisible(true),
+          { timeout: 3500 }
+        );
+        return () => {
+          if ("cancelIdleCallback" in window) {
+            (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(handle);
+          }
+        };
+      } else {
+        const timer = setTimeout(() => setIsVisible(true), 2500);
+        return () => clearTimeout(timer);
+      }
     }
   }, []);
 

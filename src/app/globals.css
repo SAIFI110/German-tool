@@ -82,10 +82,10 @@ body {
 
 @keyframes floatSlow {
   0%, 100% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-3px);
+    transform: translate3d(0, -3px, 0);
   }
 }
 
@@ -104,6 +104,7 @@ body {
 
 .animate-float {
   animation: floatSlow 4s ease-in-out infinite;
+  will-change: transform;
 }
 
 /* Radiant Light Fintech Mesh Gradients & Glows */
@@ -124,10 +125,10 @@ body {
   transform: translateX(-50%);
   width: 1000px;
   height: 600px;
-  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.15) 0%, rgba(20, 184, 166, 0.08) 45%, rgba(255, 255, 255, 0) 70%);
-  filter: blur(60px);
+  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12) 0%, rgba(20, 184, 166, 0.06) 35%, rgba(255, 255, 255, 0) 70%);
   pointer-events: none;
   z-index: 0;
+  contain: strict;
 }
 
 .glass-card {

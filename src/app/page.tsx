@@ -15,10 +15,16 @@ import {
   Layers,
   Landmark,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { TrustBadgeBar } from "@/components/shared/TrustBadge";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { LiveHeroCalculator } from "@/components/home/LiveHeroCalculator";
-import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
+import { type FAQItem } from "@/components/shared/FAQAccordion";
+
+const FAQAccordion = dynamic(
+  () => import("@/components/shared/FAQAccordion").then((mod) => mod.FAQAccordion),
+  { ssr: true }
+);
 
 export const metadata: Metadata = {
   title: "Gehalt & Karriere Tools – Kostenlose Finanzrechner für Deutschland 2026",
