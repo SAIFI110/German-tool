@@ -8,16 +8,20 @@ export interface FAQItem {
   answer: string;
 }
 
-interface FAQAccordionProps {
+export interface FAQAccordionProps {
   items: FAQItem[];
   title?: string;
   subtitle?: string;
+  titleAs?: "h2" | "h3";
+  disableSchema?: boolean;
 }
 
 export function FAQAccordion({
   items,
   title = "Häufig gestellte Fragen (FAQ)",
   subtitle = "Wichtige rechtliche und steuerliche Antworten zur Lohnabrechnung 2026 in Deutschland",
+  titleAs = "h3",
+  disableSchema = false,
 }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -39,20 +43,24 @@ export function FAQAccordion({
     })),
   };
 
+  const HeadingTag = titleAs;
+
   return (
     <section className="my-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
       {/* Inject JSON-LD Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
-      />
+      {!disableSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+        />
+      )}
 
       <div className="mb-6">
         <div className="flex items-center gap-2 text-emerald-700 text-xs font-bold uppercase tracking-wider">
           <HelpCircle className="h-4 w-4" />
           <span>Wissensdatenbank</span>
         </div>
-        <h3 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{title}</h3>
+        <HeadingTag className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{title}</HeadingTag>
         {subtitle && <p className="mt-1.5 text-sm text-slate-600">{subtitle}</p>}
       </div>
 
