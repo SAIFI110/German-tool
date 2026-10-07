@@ -4,6 +4,8 @@ import { Euro, TrendingUp, ArrowRight } from "lucide-react";
 import { BruttoNettoForm } from "@/components/calculators/BruttoNettoForm";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
+import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
   title: "4.000 € Brutto in Netto 2026 – Gehaltsabrechnung & Rechner",
@@ -67,33 +69,14 @@ const PRESETS = [
 ];
 
 export default function BruttoNetto4000EuroPage() {
-  const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "4000 Euro Brutto Netto Rechner 2026",
-    operatingSystem: "All",
-    applicationCategory: "FinanceApplication",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "EUR",
-    },
-    featureList: [
-      "Vorkonfiguriertes Monatsbrutto von 4.000 €",
-      "Genaue Lohnsteuer- und Sozialabgabenberechnung für 2026",
-      "Vergleich aller 6 Steuerklassen in Echtzeit",
-      "Nettoquoten- und Arbeitgeberkosten-Ausweisung",
-      "100% datenschutzkonforme Client-Berechnung",
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-slate-50/60 pb-16 overflow-x-hidden">
-      {/* Inject JSON-LD Schema */}
-      <script
-        id="brutto-4000-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      {/* Inject Unified Schema: WebApplication + FAQPage */}
+      <FAQJsonLd
+        name="4.000 € Brutto in Netto 2026 Rechner"
+        url="https://bruttos.de/brutto-netto-4000-euro"
+        description="Wie viel Netto bleibt von 4000 Euro Brutto im Jahr 2026? Berechne deinen Nettolohn für Steuerklasse 1 bis 6."
+        faqs={BRUTTO_4000_FAQS}
       />
 
       {/* Hero Header */}
@@ -217,7 +200,11 @@ export default function BruttoNetto4000EuroPage() {
           items={BRUTTO_4000_FAQS}
           title="Häufig gestellte Fragen zu 4.000 € Brutto"
           subtitle="Antworten zu Steuersätzen, Sozialversicherung und Nettoquote bei 4.000 Euro Gehalt"
+          disableSchema={true}
         />
+
+        {/* Cross-linking Cluster */}
+        <CalculatorCluster current="/brutto-netto-4000-euro" />
       </main>
     </div>
   );

@@ -19,11 +19,13 @@ import {
 import { BruttoNettoForm } from "@/components/calculators/BruttoNettoForm";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
+import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
-  title: "Mindestlohn Rechner 2026 – Gesetzlichen Mindestlohn berechnen",
+  title: "Mindestlohn-Rechner 2026: Exakte Berechnung & Netto",
   description:
-    "Aktuellen gesetzlichen Mindestlohn in Deutschland für 2026 berechnen. Monatsgehalt, Stundenlohn, Minijob-Grenze & Ausnahmen auf Bruttos.de prüfen.",
+    "Aktueller Mindestlohn 2026 (€12,82). Berechnen Sie Ihr Brutto-Netto-Gehalt, Überstunden und Zuschläge sekundengenau & kostenlos.",
   keywords: [
     "Mindestlohn Rechner 2026",
     "Gesetzlichen Mindestlohn berechnen",
@@ -39,9 +41,9 @@ export const metadata: Metadata = {
     canonical: "https://bruttos.de/mindestlohn-rechner",
   },
   openGraph: {
-    title: "Mindestlohn Rechner 2026 – Gesetzlichen Mindestlohn berechnen",
+    title: "Mindestlohn-Rechner 2026: Exakte Berechnung & Netto",
     description:
-      "Aktuellen gesetzlichen Mindestlohn in Deutschland für 2026 berechnen. Monatsgehalt, Stundenlohn, Minijob-Grenze & Ausnahmen auf Bruttos.de prüfen.",
+      "Aktueller Mindestlohn 2026 (€12,82). Berechnen Sie Ihr Brutto-Netto-Gehalt, Überstunden und Zuschläge sekundengenau & kostenlos.",
     url: "https://bruttos.de/mindestlohn-rechner",
     type: "website",
     locale: "de_DE",
@@ -49,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mindestlohn Rechner 2026 – Gesetzlichen Mindestlohn berechnen",
+    title: "Mindestlohn-Rechner 2026: Exakte Berechnung & Netto",
     description:
-      "Aktuellen gesetzlichen Mindestlohn in Deutschland für 2026 berechnen. Monatsgehalt, Stundenlohn, Minijob-Grenze & Ausnahmen auf Bruttos.de prüfen.",
+      "Aktueller Mindestlohn 2026 (€12,82). Berechnen Sie Ihr Brutto-Netto-Gehalt, Überstunden und Zuschläge sekundengenau & kostenlos.",
   },
 };
 
@@ -97,55 +99,14 @@ const PRESETS = [
 ];
 
 export default function MindestlohnRechnerPage() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "@id": "https://bruttos.de/mindestlohn-rechner#webapp",
-        name: "Mindestlohn Rechner 2026 – Gesetzlichen Mindestlohn berechnen",
-        url: "https://bruttos.de/mindestlohn-rechner",
-        applicationCategory: "FinanceApplication",
-        operatingSystem: "All",
-        browserRequirements: "Requires JavaScript. Requires HTML5.",
-        description:
-          "Aktuellen gesetzlichen Mindestlohn in Deutschland für 2026 berechnen. Monatsgehalt, Stundenlohn, Minijob-Grenze & Ausnahmen auf Bruttos.de prüfen.",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "EUR",
-        },
-        featureList: [
-          "Gesetzlicher Mindestlohn 12,82 € / Stunde hinterlegt",
-          "Berechnung von Vollzeit- und Teilzeitgehältern",
-          "Formelberechnung: Stundenlohn × Wochenstunden × 4,3333",
-          "Minijob-Grenze (556 €) und Übergangsbereich (Midijob)",
-          "Brutto-Netto-Abrechnung für alle 6 Steuerklassen nach BMF 2026",
-          "Überprüfung gesetzlicher Ausnahmen nach § 22 MiLoG",
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://bruttos.de/mindestlohn-rechner#faq",
-        mainEntity: MINDESTLOHN_FAQS.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      },
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-slate-50/60 pb-16 overflow-x-hidden">
-      {/* Inject JSON-LD Schema: WebApplication + FAQPage */}
-      <script
-        id="mindestlohn-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      {/* Inject Unified Schema: WebApplication + FAQPage */}
+      <FAQJsonLd
+        name="Mindestlohn-Rechner 2026: Exakte Berechnung & Netto"
+        url="https://bruttos.de/mindestlohn-rechner"
+        description="Aktueller Mindestlohn 2026 (€12,82). Berechnen Sie Ihr Brutto-Netto-Gehalt, Überstunden und Zuschläge sekundengenau & kostenlos."
+        faqs={MINDESTLOHN_FAQS}
       />
 
       {/* Hero Header */}
@@ -611,6 +572,9 @@ export default function MindestlohnRechnerPage() {
             </Link>
           </div>
         </section>
+
+        {/* Cross-linking Cluster */}
+        <CalculatorCluster current="/mindestlohn-rechner" />
       </main>
     </div>
   );

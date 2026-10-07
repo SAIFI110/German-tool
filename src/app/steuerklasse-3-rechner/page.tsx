@@ -4,6 +4,8 @@ import { Users, Heart, ArrowRight } from "lucide-react";
 import { BruttoNettoForm } from "@/components/calculators/BruttoNettoForm";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
+import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
   title: "Steuerklasse 3 Rechner 2026 – Brutto Netto für Verheiratete",
@@ -67,33 +69,14 @@ const PRESETS = [
 ];
 
 export default function Steuerklasse3RechnerPage() {
-  const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Steuerklasse 3 Rechner 2026 Deutschland",
-    operatingSystem: "All",
-    applicationCategory: "FinanceApplication",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "EUR",
-    },
-    featureList: [
-      "Vorauswahl Steuerklasse 3 (Verheiratete Haupt- und Alleinverdiener)",
-      "Doppelter Grundfreibetrag von 24.696 € für 2026",
-      "Maximierte monatliche Nettoauszahlung im Ehegattensplitting",
-      "Genaue Berechnung von Kranken-, Renten- und Pflegeversicherung",
-      "DSGVO-konforme Berechnung ohne Datenspeicherung",
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-slate-50/60 pb-16 overflow-x-hidden">
-      {/* Inject JSON-LD Schema */}
-      <script
-        id="steuerklasse-3-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      {/* Inject Unified Schema: WebApplication + FAQPage */}
+      <FAQJsonLd
+        name="Steuerklasse 3 Rechner 2026 Deutschland"
+        url="https://bruttos.de/steuerklasse-3-rechner"
+        description="Brutto-Netto-Rechner für Steuerklasse 3 (2026). Berechne das maximale Monatsnetto für verheiratete Allein- und Hauptverdiener mit doppeltem Grundfreibetrag."
+        faqs={STEUERKLASSE_3_FAQS}
       />
 
       {/* Hero Header */}
@@ -216,7 +199,11 @@ export default function Steuerklasse3RechnerPage() {
           items={STEUERKLASSE_3_FAQS}
           title="Häufig gestellte Fragen zu Steuerklasse 3"
           subtitle="Antworten zu Freibeträgen, Kombination 3/5 und Pflichtveranlagung für Ehepaare"
+          disableSchema={true}
         />
+
+        {/* Cross-linking Cluster */}
+        <CalculatorCluster current="/steuerklasse-3-rechner" />
       </main>
     </div>
   );

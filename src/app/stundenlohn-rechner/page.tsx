@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import { StundenlohnForm } from "@/components/calculators/StundenlohnForm";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
+import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
   title: "Stundenlohn- & Überstundenrechner 2026 – Gehalt, Mindestlohn & § 3b EStG",
@@ -50,33 +52,14 @@ const FAQ_LIST: FAQItem[] = [
 ];
 
 export default function StundenlohnPage() {
-  const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Stundenlohn- & Überstundenrechner 2026 Deutschland",
-    operatingSystem: "All",
-    applicationCategory: "FinanceApplication",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "EUR",
-    },
-    featureList: [
-      "Offizielle BAG-Formel für Monatslohn zu Stundenlohn",
-      "Stundenlohn zu Monats- und Jahresgehalt",
-      "Mindestlohn-Prüfung 2026 (12,82 € Referenzwert)",
-      "Überstundenrechner mit Zuschlagssätzen und Freizeitausgleich",
-      "Steuerfreie Nacht-, Sonntags- und Feiertagszuschläge nach § 3b EStG",
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-slate-50/60 pb-24 lg:pb-16 overflow-x-hidden">
-      {/* Inject JSON-LD Schema */}
-      <script
-        id="stundenlohn-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      {/* Inject Unified Schema: WebApplication + FAQPage */}
+      <FAQJsonLd
+        name="Stundenlohn- & Überstundenrechner 2026 Deutschland"
+        url="https://bruttos.de/stundenlohn-rechner"
+        description="Kostenloser Stundenlohn-Rechner 2026 für Deutschland. Rechne dein Monatsgehalt in einen exakten Stundenlohn um."
+        faqs={FAQ_LIST}
       />
 
       {/* Hero Header */}
@@ -160,7 +143,11 @@ export default function StundenlohnPage() {
           items={FAQ_LIST}
           title="Häufige Fragen zum Stundenlohn-Rechner"
           subtitle="Antworten zu Arbeitszeitrecht, Mindestlohn und steuerfreien Zuschlägen"
+          disableSchema={true}
         />
+
+        {/* Cross-linking Cluster */}
+        <CalculatorCluster current="/stundenlohn-rechner" />
       </main>
     </div>
   );

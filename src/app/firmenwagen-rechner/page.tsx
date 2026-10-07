@@ -2,11 +2,13 @@ import { Metadata } from "next";
 import { FirmenwagenForm } from "@/components/calculators/FirmenwagenForm";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
+import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
-  title: "Firmenwagen-Rechner 2026 (1%-Regelung) – Geldwerter Vorteil & Netto",
+  title: "Firmenwagen-Rechner 2026: 1%-Regel & E-Auto Vorteil",
   description:
-    "Kostenloser Firmenwagenrechner 2026 für Deutschland. Berechne den geldwerten Vorteil nach der 1%-Regel, 0,5%-Hybridregel oder 0,25%-Elektroautoförderung.",
+    "Geldwerten Vorteil für Dienstwagen berechnen (1%, 0,5% & 0,25% Regel). Inkl. Elektroauto-Förderung und Netto-Auswirkung.",
   keywords: [
     "Firmenwagen Rechner 2026",
     "1 Prozent Regelung Rechner",
@@ -18,9 +20,9 @@ export const metadata: Metadata = {
     canonical: "/firmenwagen-rechner",
   },
   openGraph: {
-    title: "Firmenwagen-Rechner 2026 (1%-Regel) – Geldwerten Vorteil berechnen",
+    title: "Firmenwagen-Rechner 2026: 1%-Regel & E-Auto Vorteil",
     description:
-      "Was kostet dich dein Dienstwagen monatlich netto wirklich? Berechne geldwerten Vorteil und Netto-Gehaltsabzug in Echtzeit.",
+      "Geldwerten Vorteil für Dienstwagen berechnen (1%, 0,5% & 0,25% Regel). Inkl. Elektroauto-Förderung und Netto-Auswirkung.",
     type: "website",
     locale: "de_DE",
   },
@@ -50,33 +52,14 @@ const FAQ_LIST: FAQItem[] = [
 ];
 
 export default function FirmenwagenPage() {
-  const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Firmenwagen-Rechner 2026 (1%-Regelung & Elektroauto)",
-    operatingSystem: "All",
-    applicationCategory: "FinanceApplication",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "EUR",
-    },
-    featureList: [
-      "1%-Regelung für Verbrenner-Fahrzeuge",
-      "0,5%-Regelung für Plug-in-Hybride",
-      "0,25%-Förderung für Elektroautos bis 95.000 € BLP",
-      "0,03% Pauschale vs. 0,002% Home-Office Einzelbewertung",
-      "Echtzeit-Berechnung des realen monatlichen Netto-Abzugs",
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-slate-50/60 pb-24 lg:pb-16 overflow-x-hidden">
-      {/* Inject JSON-LD Schema */}
-      <script
-        id="firmenwagen-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      {/* Inject Unified Schema: WebApplication + FAQPage */}
+      <FAQJsonLd
+        name="Firmenwagen-Rechner 2026 (1%-Regel & E-Auto Vorteil)"
+        url="https://bruttos.de/firmenwagen-rechner"
+        description="Geldwerten Vorteil für Dienstwagen berechnen (1%, 0,5% & 0,25% Regel). Inkl. Elektroauto-Förderung und Netto-Auswirkung."
+        faqs={FAQ_LIST}
       />
 
       {/* Hero Header */}
@@ -160,7 +143,11 @@ export default function FirmenwagenPage() {
           items={FAQ_LIST}
           title="Häufige Fragen zum Firmenwagen-Rechner"
           subtitle="Wichtige steuerliche Antworten zur 1%-Regelung, Fahrtenbuch und Elektroauto-Besteuerung"
+          disableSchema={true}
         />
+
+        {/* Cross-linking Cluster */}
+        <CalculatorCluster current="/firmenwagen-rechner" />
       </main>
     </div>
   );

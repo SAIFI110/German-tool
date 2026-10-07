@@ -4,11 +4,13 @@ import { User, ShieldCheck, ArrowRight } from "lucide-react";
 import { BruttoNettoForm } from "@/components/calculators/BruttoNettoForm";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
+import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
-  title: "Steuerklasse 1 Rechner 2026 – Brutto Netto für Singles & Ledige",
+  title: "Steuerklasse 1 Rechner 2026: Netto-Gehalt ermitteln",
   description:
-    "Kostenloser Gehaltsrechner für Steuerklasse 1 im Jahr 2026. Berechne dein Nettogehalt als Single mit Grundfreibetrag (12.348 €), Lohnsteuer und Sozialabgaben.",
+    "Was bleibt netto in Steuerklasse 1? Exakte Lohnsteuer, Grundfreibetrag (€12.348) & Sozialabgaben für Alleinstehende berechnen.",
   keywords: [
     "Steuerklasse 1 Rechner",
     "Steuerklasse 1 Brutto Netto 2026",
@@ -21,9 +23,9 @@ export const metadata: Metadata = {
     canonical: "/steuerklasse-1-rechner",
   },
   openGraph: {
-    title: "Steuerklasse 1 Rechner 2026 – Nettogehalt für Singles berechnen",
+    title: "Steuerklasse 1 Rechner 2026: Netto-Gehalt ermitteln",
     description:
-      "Berechne dein exaktes Nettogehalt in Steuerklasse 1 nach den BMF-Formeln 2026. Lohnsteuer, Krankenversicherung und Abzugstabelle im Überblick.",
+      "Was bleibt netto in Steuerklasse 1? Exakte Lohnsteuer, Grundfreibetrag (€12.348) & Sozialabgaben für Alleinstehende berechnen.",
     url: "https://bruttos.de/steuerklasse-1-rechner",
     type: "website",
     locale: "de_DE",
@@ -67,33 +69,14 @@ const PRESETS = [
 ];
 
 export default function Steuerklasse1RechnerPage() {
-  const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Steuerklasse 1 Rechner 2026 Deutschland",
-    operatingSystem: "All",
-    applicationCategory: "FinanceApplication",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "EUR",
-    },
-    featureList: [
-      "Vorauswahl Steuerklasse 1 (Ledige, Singles, Getrennte)",
-      "Automatischer Grundfreibetrag von 12.348 € für 2026",
-      "Berechnung von Lohnsteuer, Solidaritätszuschlag und Kirchensteuer",
-      "Genaue Aufschlüsselung aller Sozialabgaben (KV, PV, RV, AV)",
-      "100% anonyme Berechnung direkt im Browser",
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-slate-50/60 pb-16 overflow-x-hidden">
-      {/* Inject JSON-LD Schema */}
-      <script
-        id="steuerklasse-1-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      {/* Inject Unified Schema: WebApplication + FAQPage */}
+      <FAQJsonLd
+        name="Steuerklasse 1 Rechner 2026: Netto-Gehalt ermitteln"
+        url="https://bruttos.de/steuerklasse-1-rechner"
+        description="Was bleibt netto in Steuerklasse 1? Exakte Lohnsteuer, Grundfreibetrag (€12.348) & Sozialabgaben für Alleinstehende berechnen."
+        faqs={STEUERKLASSE_1_FAQS}
       />
 
       {/* Hero Header */}
@@ -217,7 +200,11 @@ export default function Steuerklasse1RechnerPage() {
           items={STEUERKLASSE_1_FAQS}
           title="Häufig gestellte Fragen zu Steuerklasse 1"
           subtitle="Antworten zu Freibeträgen, Abzügen und Lohnsteuertarifen für Alleinstehende"
+          disableSchema={true}
         />
+
+        {/* Cross-linking Cluster */}
+        <CalculatorCluster current="/steuerklasse-1-rechner" />
       </main>
     </div>
   );

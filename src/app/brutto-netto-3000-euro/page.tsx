@@ -4,6 +4,8 @@ import { Euro, TrendingUp, ArrowRight } from "lucide-react";
 import { BruttoNettoForm } from "@/components/calculators/BruttoNettoForm";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
+import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
   title: "3.000 € Brutto in Netto 2026 – Wie viel bleibt übrig? (Rechner)",
@@ -67,33 +69,14 @@ const PRESETS = [
 ];
 
 export default function BruttoNetto3000EuroPage() {
-  const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "3000 Euro Brutto Netto Rechner 2026",
-    operatingSystem: "All",
-    applicationCategory: "FinanceApplication",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "EUR",
-    },
-    featureList: [
-      "Vorkonfiguriertes Bruttogehalt von 3.000 € monatlich",
-      "Echtzeit-Berechnung für alle 6 Steuerklassen",
-      "Präzise Aufschlüsselung von Lohnsteuer und Sozialabgaben 2026",
-      "Nettoquoten- und Arbeitgeberkosten-Ermittlung",
-      "100% datenschutzkonforme Berechnung",
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-slate-50/60 pb-16 overflow-x-hidden">
-      {/* Inject JSON-LD Schema */}
-      <script
-        id="brutto-3000-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      {/* Inject Unified Schema: WebApplication + FAQPage */}
+      <FAQJsonLd
+        name="3.000 € Brutto in Netto 2026 Rechner"
+        url="https://bruttos.de/brutto-netto-3000-euro"
+        description="3000 Euro Bruttogehalt: Wie viel Netto bleibt 2026 übrig? Berechne deinen exakten Nettolohn für Steuerklasse 1 bis 6."
+        faqs={BRUTTO_3000_FAQS}
       />
 
       {/* Hero Header */}
@@ -216,7 +199,11 @@ export default function BruttoNetto3000EuroPage() {
           items={BRUTTO_3000_FAQS}
           title="Häufig gestellte Fragen zu 3.000 € Brutto"
           subtitle="Antworten zu Steuern, Sozialabgaben und Nettoquote bei 3.000 Euro Gehalt"
+          disableSchema={true}
         />
+
+        {/* Cross-linking Cluster */}
+        <CalculatorCluster current="/brutto-netto-3000-euro" />
       </main>
     </div>
   );

@@ -25,6 +25,8 @@ const FAQAccordion = dynamic(
   () => import("@/components/shared/FAQAccordion").then((mod) => mod.FAQAccordion),
   { ssr: true }
 );
+import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
   title: "Gehalt & Karriere Tools – Kostenlose Finanzrechner für Deutschland 2026",
@@ -61,31 +63,6 @@ const HOME_FAQS: FAQItem[] = [
 ];
 
 export default function HomeHubPage() {
-  const webAppSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: "Gehalt & Karriere Tools Deutschland 2026",
-    url: "https://bruttos.de",
-    description:
-      "Kostenlose Online-Rechner für Arbeitnehmer in Deutschland: Brutto-Netto-Rechner 2026, Steuerklassen-Ratgeber, Firmenwagenbesteuerung und Fristenrechner.",
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "All",
-    browserRequirements: "Requires JavaScript. Requires HTML5.",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "EUR",
-    },
-    featureList: [
-      "Brutto-Netto-Rechner mit BMF-Steuerformel 2026",
-      "Steuerklassen 1 bis 6 Vergleich und Leitfaden",
-      "Gesetzliche Abzüge für Kranken-, Pflege-, Renten- und Arbeitslosenversicherung",
-      "Kündigungsschreiben-Generator nach DIN 5008 und § 622 BGB",
-      "Firmenwagen-Rechner mit 1%-, 0,5%- und 0,25%-Regelung",
-      "Stundenlohn- und Überstundenzuschlagsrechner",
-    ],
-  };
-
   const tools = [
     {
       id: "brutto-netto",
@@ -210,11 +187,12 @@ export default function HomeHubPage() {
 
   return (
     <div className="min-h-screen bg-slate-50/50 pb-16 sm:pb-24 overflow-x-hidden">
-      {/* JSON-LD Schema: WebApplication */}
-      <script
-        id="homepage-webapp-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
+      {/* JSON-LD Unified Schema: WebApplication + FAQPage */}
+      <FAQJsonLd
+        name="Gehalt & Karriere Tools Deutschland 2026"
+        url="https://bruttos.de"
+        description="Kostenlose Online-Rechner für Arbeitnehmer in Deutschland: Brutto-Netto-Rechner 2026, Steuerklassen-Ratgeber, Firmenwagenbesteuerung und Fristenrechner."
+        faqs={HOME_FAQS}
       />
 
       {/* Radiant Light Fintech Hero Section */}
@@ -635,14 +613,18 @@ export default function HomeHubPage() {
           />
         </div>
 
-        {/* SECTION 4: FAQ Accordion with JSON-LD FAQPage */}
+        {/* SECTION 4: FAQ Accordion */}
         <section>
           <FAQAccordion
             items={HOME_FAQS}
             title="Häufig gestellte Fragen (FAQ)"
             subtitle="Wichtige Antworten zu Brutto-Netto, Lohnsteuern, Sozialversicherung und Rechtsgrundlagen 2026 in Deutschland."
+            disableSchema={true}
           />
         </section>
+
+        {/* Cross-linking Cluster */}
+        <CalculatorCluster current="/" />
       </main>
     </div>
   );

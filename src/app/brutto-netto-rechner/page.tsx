@@ -1,7 +1,10 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { BruttoNettoForm } from "@/components/calculators/BruttoNettoForm";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
+import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 
 export const metadata: Metadata = {
@@ -57,34 +60,14 @@ const FAQ_LIST: FAQItem[] = [
 ];
 
 export default function BruttoNettoPage() {
-  const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Brutto-Netto-Rechner 2026 Deutschland",
-    operatingSystem: "All",
-    applicationCategory: "FinanceApplication",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "EUR",
-    },
-    featureList: [
-      "Echtzeit-Berechnung des Nettogehalts für 2026",
-      "Unterstützung aller 6 Steuerklassen",
-      "Aktuelle Beitragsbemessungsgrenzen 2026",
-      "Pflegeversicherungsreform mit Kinderstaffelung",
-      "Sachsen-Sonderregelung für Pflegeversicherung",
-      "Arbeitgeber-Gesamtkostenrechnung",
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-slate-50/60 pb-16 overflow-x-hidden">
-      {/* Inject JSON-LD */}
-      <script
-        id="brutto-netto-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      {/* Inject Unified Schema: WebApplication + FAQPage */}
+      <FAQJsonLd
+        name="Brutto-Netto-Rechner 2026 Deutschland"
+        url="https://bruttos.de/brutto-netto-rechner"
+        description="Kostenloser Brutto-Netto-Rechner 2026 für Deutschland. Berechne dein exaktes Nettogehalt in Echtzeit."
+        faqs={FAQ_LIST}
       />
 
       {/* Hero Header */}
@@ -167,19 +150,24 @@ export default function BruttoNettoPage() {
                 </div>
               </div>
 
-              <h4 className="font-bold text-slate-900 text-sm">Nettogehalt legal optimieren</h4>
-              <ul className="space-y-1 pl-4 list-disc text-xs">
-                <li><strong>Steuerklasse wechseln:</strong> Verheiratete können durch Steuerklassenwahl (3/5 oder 4 mit Faktor) ihr Netto anpassen.</li>
-                <li><strong>Freibetrag auf der Lohnsteuerkarte:</strong> Hohe Werbungskosten direkt als Freibetrag eintragen.</li>
-                <li><strong>Gehaltsextras:</strong> Steuerfreie Sachbezüge bis 50 €/Monat oder Jobtickets nutzen.</li>
-                <li><strong>Betriebliche Altersvorsorge:</strong> Entgeltumwandlung vor Steuern und Sozialabgaben.</li>
+              <h4 className="font-bold text-slate-900 text-sm">Nettogehalt legal optimieren &amp; Rechner-Vergleiche</h4>
+              <ul className="space-y-1.5 pl-4 list-disc text-xs">
+                <li><strong>Steuerklasse wechseln:</strong> Verheiratete können durch Steuerklassenwahl ihr Netto anpassen. Berechne dein Gehalt auch direkt im <Link href="/steuerklasse-1-rechner" className="text-emerald-700 underline font-semibold hover:text-emerald-900">Steuerklasse 1 Rechner</Link> oder <Link href="/steuerklasse-3-rechner" className="text-emerald-700 underline font-semibold hover:text-emerald-900">Steuerklasse 3 Rechner</Link>.</li>
+                <li><strong>Gehaltsextras &amp; Sachbezüge:</strong> Dienstwagen mit der 1%-Regel oder 0,25%-Elektroförderung im <Link href="/firmenwagen-rechner" className="text-emerald-700 underline font-semibold hover:text-emerald-900">Firmenwagen-Rechner</Link> durchrechnen.</li>
+                <li><strong>Stundenlohn &amp; Mindestlohn:</strong> Prüfe deinen Lohn im <Link href="/stundenlohn-rechner" className="text-emerald-700 underline font-semibold hover:text-emerald-900">Stundenlohn-Rechner</Link> und kalkuliere Überstunden oder den gesetzlichen Mindestlohn im <Link href="/mindestlohn-rechner" className="text-emerald-700 underline font-semibold hover:text-emerald-900">Mindestlohn-Rechner</Link>.</li>
+                <li><strong>Beliebte Gehaltsstufen:</strong> Detaillierte Monatsabrechnungen für <Link href="/brutto-netto-3000-euro" className="text-emerald-700 underline font-semibold hover:text-emerald-900">3.000 € Brutto Netto</Link> und <Link href="/brutto-netto-4000-euro" className="text-emerald-700 underline font-semibold hover:text-emerald-900">4.000 € Brutto Netto</Link>.</li>
+                <li><strong>Freibetrag auf der Lohnsteuerkarte:</strong> Hohe Werbungskosten direkt als Freibetrag beim Finanzamt eintragen.</li>
+                <li><strong>Betriebliche Altersvorsorge:</strong> Entgeltumwandlung vor Steuern und Sozialabgaben nutzen.</li>
               </ul>
             </div>
           </details>
         </section>
 
-        {/* FAQ Accordion with Schema.org */}
-        <FAQAccordion items={FAQ_LIST} />
+        {/* FAQ Accordion */}
+        <FAQAccordion items={FAQ_LIST} disableSchema={true} />
+
+        {/* Cross-linking Cluster */}
+        <CalculatorCluster current="/brutto-netto-rechner" />
       </main>
     </div>
   );

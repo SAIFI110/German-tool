@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { KuendigungForm } from "@/components/calculators/KuendigungForm";
+import { CalculatorCluster } from "@/components/CalculatorCluster";
 
 export const metadata: Metadata = {
   title: "Kündigungsschreiben Generator 2026 – Arbeitsvertrag rechtssicher kündigen (PDF)",
@@ -133,6 +134,9 @@ export default function KuendigungPage() {
             </div>
           </details>
         </section>
+
+        {/* Cross-linking Cluster */}
+        <CalculatorCluster current="/kuendigungsschreiben-generator" />
       </main>
     </div>
   );
