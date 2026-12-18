@@ -100,19 +100,48 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/brutto-netto-3000-euro"
-                  className="hover:text-emerald-400 transition-colors text-slate-400 text-xs"
-                >
+                <Link href="/steuerklasse-4-rechner" className="hover:text-emerald-400 transition-colors text-slate-400 text-xs">
+                  Steuerklasse 4 Rechner
+                </Link>
+              </li>
+              <li>
+                <Link href="/minijob-rechner" className="hover:text-emerald-400 transition-colors text-slate-400 text-xs">
+                  Minijob-Rechner (603 €)
+                </Link>
+              </li>
+              <li>
+                <Link href="/brutto-netto-2000-euro" className="hover:text-emerald-400 transition-colors text-slate-400 text-xs">
+                  2.000 € Brutto Netto
+                </Link>
+              </li>
+              <li>
+                <Link href="/brutto-netto-2500-euro" className="hover:text-emerald-400 transition-colors text-slate-400 text-xs">
+                  2.500 € Brutto Netto
+                </Link>
+              </li>
+              <li>
+                <Link href="/brutto-netto-3000-euro" className="hover:text-emerald-400 transition-colors text-slate-400 text-xs">
                   3.000 € Brutto Netto
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/brutto-netto-4000-euro"
-                  className="hover:text-emerald-400 transition-colors text-slate-400 text-xs"
-                >
+                <Link href="/brutto-netto-3500-euro" className="hover:text-emerald-400 transition-colors text-slate-400 text-xs">
+                  3.500 € Brutto Netto
+                </Link>
+              </li>
+              <li>
+                <Link href="/brutto-netto-4000-euro" className="hover:text-emerald-400 transition-colors text-slate-400 text-xs">
                   4.000 € Brutto Netto
+                </Link>
+              </li>
+              <li>
+                <Link href="/brutto-netto-4500-euro" className="hover:text-emerald-400 transition-colors text-slate-400 text-xs">
+                  4.500 € Brutto Netto
+                </Link>
+              </li>
+              <li>
+                <Link href="/brutto-netto-5000-euro" className="hover:text-emerald-400 transition-colors text-slate-400 text-xs">
+                  5.000 € Brutto Netto
                 </Link>
               </li>
             </ul>
