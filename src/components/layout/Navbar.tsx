@@ -51,14 +51,11 @@ export function Navbar() {
           <div className="truncate">
             <div className="flex items-center gap-1 sm:gap-1.5">
               <span className="text-sm sm:text-base md:text-lg font-bold tracking-tight text-slate-900 truncate">
-                Gehalt &amp; Karriere
-              </span>
-              <span className="shrink-0 rounded-full bg-emerald-100 px-1.5 py-0.2 text-[9px] sm:text-[10px] font-semibold text-emerald-800">
-                DACH
+                Bruttos
               </span>
             </div>
             <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate">
-              Finanz- &amp; Lohnsteuertool 2026
+              Gehaltsrechner Deutschland 2026
             </p>
           </div>
         </Link>

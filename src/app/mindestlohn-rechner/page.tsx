@@ -25,14 +25,14 @@ import { FAQJsonLd } from "@/components/FAQJsonLd";
 export const metadata: Metadata = {
   title: "Mindestlohn-Rechner 2026: Exakte Berechnung & Netto",
   description:
-    "Aktueller Mindestlohn 2026 (€12,82). Berechnen Sie Ihr Brutto-Netto-Gehalt, Überstunden und Zuschläge sekundengenau & kostenlos.",
+    "Mindestlohn 2026: 13,90 € pro Stunde. Monatsgehalt, Netto, Minijob-Grenze (603 €) und Midijob-Bereich kostenlos berechnen.",
   keywords: [
     "Mindestlohn Rechner 2026",
     "Gesetzlichen Mindestlohn berechnen",
     "Mindestlohn Deutschland 2026",
     "Mindestlohn Monatsgehalt berechnen",
     "Mindestlohn Netto berechnen",
-    "Mindestlohn Stundenlohn 12,82",
+    "Mindestlohn Stundenlohn 13,90",
     "Minijob Grenze 2026",
     "Mindestlohn Ausnahmen MiLoG",
     "Mindestlohn 40 Stunden Vollzeit",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mindestlohn-Rechner 2026: Exakte Berechnung & Netto",
     description:
-      "Aktueller Mindestlohn 2026 (€12,82). Berechnen Sie Ihr Brutto-Netto-Gehalt, Überstunden und Zuschläge sekundengenau & kostenlos.",
+      "Mindestlohn 2026: 13,90 € pro Stunde. Monatsgehalt, Netto, Minijob-Grenze (603 €) und Midijob-Bereich kostenlos berechnen.",
     url: "https://bruttos.de/mindestlohn-rechner",
     type: "website",
     locale: "de_DE",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mindestlohn-Rechner 2026: Exakte Berechnung & Netto",
     description:
-      "Aktueller Mindestlohn 2026 (€12,82). Berechnen Sie Ihr Brutto-Netto-Gehalt, Überstunden und Zuschläge sekundengenau & kostenlos.",
+      "Mindestlohn 2026: 13,90 € pro Stunde. Monatsgehalt, Netto, Minijob-Grenze (603 €) und Midijob-Bereich kostenlos berechnen.",
   },
 };
 
@@ -61,22 +61,22 @@ const MINDESTLOHN_FAQS: FAQItem[] = [
   {
     question: "Gilt der Mindestlohn auch für Minijobs?",
     answer:
-      "Ja, der gesetzliche Mindestlohn gilt uneingeschränkt auch für geringfügig Beschäftigte (Minijobber nach § 8 SGB IV). Seit der Reform ist die Minijob-Verdienstgrenze dynamisch an die Entwicklung des Mindestlohns gekoppelt (Formel: Mindestlohn × 130 ÷ 3, gerundet auf volle Euro). Bei einem Mindestlohn von 12,82 Euro pro Stunde beträgt die monatliche Verdienstgrenze 556 Euro (bzw. zuvor 538 Euro bei 12,41 Euro). Ein Minijobber darf bei 12,82 Euro somit maximal rund 43,3 Stunden pro Monat arbeiten, um versicherungsfrei zu bleiben.",
+      "Ja, der gesetzliche Mindestlohn gilt uneingeschränkt auch für geringfügig Beschäftigte (Minijobber nach § 8 SGB IV). Seit der Reform ist die Minijob-Verdienstgrenze dynamisch an die Entwicklung des Mindestlohns gekoppelt (Formel: Mindestlohn × 130 ÷ 3, gerundet auf volle Euro). Bei einem Mindestlohn von 13,90 Euro pro Stunde beträgt die monatliche Verdienstgrenze seit dem 1. Januar 2026 603 Euro (2025: 556 Euro bei 12,82 Euro). Ein Minijobber darf bei 13,90 Euro somit maximal rund 43,4 Stunden pro Monat arbeiten. Kranken-, Pflege- und Arbeitslosenversicherung fallen für ihn nicht an; in der Rentenversicherung besteht Versicherungspflicht, von der er sich befreien lassen kann.",
   },
   {
     question: "Dürfen Überstunden unter dem Mindestlohn vergütet werden?",
     answer:
-      "Nein, keinesfalls. Das Mindestlohngesetz (MiLoG) schreibt zwingend vor, dass jede tatsächlich geleistete Arbeitsstunde – einschließlich aller Überstunden und Mehrarbeit – mit mindestens dem Mindestlohn vergütet werden muss. Vertragsklauseln wie 'Überstunden sind mit dem Gehalt pauschal abgegolten' sind unwirksam, wenn dadurch der rechnerische Stundenlohn unter die Grenze von 12,82 Euro fällt. Werden Überstunden in Freizeit ausgeglichen, muss dies auf einem schriftlich oder elektronisch geführten Arbeitszeitkonto manipulationssicher erfasst werden.",
+      "Nein, keinesfalls. Das Mindestlohngesetz (MiLoG) schreibt zwingend vor, dass jede tatsächlich geleistete Arbeitsstunde – einschließlich aller Überstunden und Mehrarbeit – mit mindestens dem Mindestlohn vergütet werden muss. Vertragsklauseln wie 'Überstunden sind mit dem Gehalt pauschal abgegolten' sind unwirksam, wenn dadurch der rechnerische Stundenlohn unter die Grenze von 13,90 Euro fällt. Werden Überstunden in Freizeit ausgeglichen, muss dies auf einem schriftlich oder elektronisch geführten Arbeitszeitkonto manipulationssicher erfasst werden.",
   },
   {
     question: "Wie hoch ist der gesetzliche Mindestlohn 2026 in Deutschland?",
     answer:
-      "Der gesetzliche Mindestlohn in Deutschland liegt 2026 bei 12,82 Euro brutto je Zeitstunde. Dieser Betrag ist eine zwingende gesetzliche Lohnuntergrenze nach dem Mindestlohngesetz (MiLoG) und darf in keinem Arbeitsvertrag – weder in Vollzeit, Teilzeit noch im Nebenjob – unterschritten werden.",
+      "Der gesetzliche Mindestlohn in Deutschland liegt seit dem 1. Januar 2026 bei 13,90 Euro brutto je Zeitstunde. Zum 1. Januar 2027 steigt er auf 14,60 Euro. Dieser Betrag ist eine zwingende gesetzliche Lohnuntergrenze nach dem Mindestlohngesetz (MiLoG) und darf in keinem Arbeitsvertrag – weder in Vollzeit, Teilzeit noch im Nebenjob – unterschritten werden.",
   },
   {
     question: "Wie wird das Mindestlohn-Monatsgehalt bei 40 Stunden Vollzeit berechnet?",
     answer:
-      "Nach der offiziellen BAG-Quartalsformel (Wochenstunden × 13 ÷ 3 = Wochenstunden × 4,3333) ergeben 40 Wochenstunden durchschnittlich 173,33 Arbeitsstunden im Monat. Multipliziert mit dem Mindestlohn von 12,82 Euro errechnet sich ein Monatsbrutto von 2.222,13 Euro. In Steuerklasse 1 (Single, keine Kinder, gesetzlich versichert) verbleiben nach Steuern und Sozialabgaben ca. 1.630 Euro netto monatlich.",
+      "Nach der offiziellen BAG-Quartalsformel (Wochenstunden × 13 ÷ 3 = Wochenstunden × 4,3333) ergeben 40 Wochenstunden durchschnittlich 173,33 Arbeitsstunden im Monat. Multipliziert mit dem Mindestlohn von 13,90 Euro errechnet sich ein Monatsbrutto von 2.409,29 Euro. In Steuerklasse 1 (Single, keine Kinder, gesetzlich versichert, Ø-Zusatzbeitrag 2,9 %) verbleiben nach Steuern und Sozialabgaben rund 1.720 Euro netto im Monat.",
   },
   {
     question: "Für wen gilt der Mindestlohn nicht? Welche Ausnahmen gibt es?",
@@ -86,16 +86,16 @@ const MINDESTLOHN_FAQS: FAQItem[] = [
   {
     question: "Was ist der Übergangsbereich (Midijob) und welche Vorteile bringt er?",
     answer:
-      "Der Übergangsbereich (früher Gleitzone) erstreckt sich von 556,01 Euro bis 2.000 Euro Monatsbrutto. Arbeitnehmer in dieser Einkommensspanne zahlen reduzierte Sozialversicherungsbeiträge, erhalten jedoch die vollen Leistungsansprüche bei Renten-, Kranken- und Arbeitslosenversicherung. Erst ab 2.000 Euro greift der volle Arbeitnehmeranteil von ca. 20,7 %.",
+      "Der Übergangsbereich (früher Gleitzone) erstreckt sich 2026 von 603,01 Euro bis 2.000 Euro Monatsbrutto. Arbeitnehmer in dieser Einkommensspanne zahlen reduzierte Sozialversicherungsbeiträge, erhalten jedoch die vollen Leistungsansprüche bei Renten-, Kranken- und Arbeitslosenversicherung. Erst ab 2.000 Euro greift der volle Arbeitnehmeranteil von rund 21 bis 22 % (je nach Krankenkasse und Kinderzahl).",
   },
 ];
 
 const PRESETS = [
-  { label: "40h Vollzeit (2.222 €)", amount: 2222 },
-  { label: "35h Woche (1.944 €)", amount: 1944 },
-  { label: "30h Teilzeit (1.666 €)", amount: 1666 },
-  { label: "20h Teilzeit (1.111 €)", amount: 1111 },
-  { label: "Minijob (556 €)", amount: 556 },
+  { label: "40h Vollzeit (2.409 €)", amount: 2409 },
+  { label: "35h Woche (2.108 €)", amount: 2108 },
+  { label: "30h Teilzeit (1.807 €)", amount: 1807 },
+  { label: "20h Teilzeit (1.205 €)", amount: 1205 },
+  { label: "Minijob (603 €)", amount: 603 },
 ];
 
 export default function MindestlohnRechnerPage() {
@@ -105,7 +105,7 @@ export default function MindestlohnRechnerPage() {
       <FAQJsonLd
         name="Mindestlohn-Rechner 2026: Exakte Berechnung & Netto"
         url="https://bruttos.de/mindestlohn-rechner"
-        description="Aktueller Mindestlohn 2026 (€12,82). Berechnen Sie Ihr Brutto-Netto-Gehalt, Überstunden und Zuschläge sekundengenau & kostenlos."
+        description="Mindestlohn 2026: 13,90 € pro Stunde. Monatsgehalt, Netto, Minijob-Grenze (603 €) und Midijob-Bereich kostenlos berechnen."
         faqs={MINDESTLOHN_FAQS}
       />
 
@@ -114,7 +114,7 @@ export default function MindestlohnRechnerPage() {
         <div className="mx-auto max-w-4xl px-4 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-xs font-bold text-amber-800 shadow-2xs mb-3">
             <Coins className="h-3.5 w-3.5 text-amber-600" />
-            <span>Gesetzlicher Mindestlohn: 12,82 € / Stunde (2026)</span>
+            <span>Gesetzlicher Mindestlohn: 13,90 € / Stunde (2026)</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight">
@@ -132,13 +132,13 @@ export default function MindestlohnRechnerPage() {
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-emerald-800">
             <span className="bg-emerald-50 border border-emerald-200 px-3 py-0.5 rounded-full">
-              ✓ 40h Vollzeit = ca. 2.222 € Brutto
+              ✓ 40h Vollzeit = ca. 2.409 € Brutto
             </span>
             <span className="bg-emerald-50 border border-emerald-200 px-3 py-0.5 rounded-full">
-              ✓ Minijob-Grenze: 556 € / Monat
+              ✓ Minijob-Grenze: 603 € / Monat
             </span>
             <span className="bg-emerald-50 border border-emerald-200 px-3 py-0.5 rounded-full">
-              ✓ BMF-konform 2026 &amp; DSGVO-geschützt
+              ✓ Werte 2026 mit Quellen
             </span>
           </div>
         </div>
@@ -148,7 +148,7 @@ export default function MindestlohnRechnerPage() {
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-20 lg:pb-16 space-y-12">
         {/* Pre-configured Calculator */}
         <BruttoNettoForm
-          initialBrutto={2222}
+          initialBrutto={2409}
           initialSteuerklasse={1}
           customPresets={PRESETS}
         />
@@ -167,7 +167,7 @@ export default function MindestlohnRechnerPage() {
           <div className="prose prose-slate max-w-none text-xs sm:text-sm text-slate-600 leading-relaxed space-y-4">
             <p>
               In Deutschland beträgt der gesetzliche Mindestlohn im Jahr 2026 verbindlich{" "}
-              <strong className="text-slate-900">12,82 Euro brutto je Zeitstunde</strong>.
+              <strong className="text-slate-900">13,90 Euro brutto je Zeitstunde</strong> (2027: 14,60 Euro).
               Diese Lohnuntergrenze ist im Mindestlohngesetz (MiLoG) verankert und gilt bundeseinheitlich für alle
               Bundesländer und Branchen. Arbeitgeber sind gesetzlich verpflichtet, diesen Stundensatz ausnahmslos zu
               gewähren. Vereinbarungen im Arbeitsvertrag, die einen geringeren Stundenlohn vorsehen, sind nach § 3 MiLoG
@@ -184,23 +184,23 @@ export default function MindestlohnRechnerPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 not-prose my-6">
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-all hover:border-emerald-200 hover:bg-emerald-50/30">
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Mindestlohn</span>
-                <span className="text-2xl font-black text-slate-900 block mt-1">12,82 €</span>
+                <span className="text-2xl font-black text-slate-900 block mt-1">13,90 €</span>
                 <span className="text-xs text-slate-500 mt-1 block">Brutto pro geleistete Arbeitsstunde</span>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-all hover:border-emerald-200 hover:bg-emerald-50/30">
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Minijob-Grenze</span>
-                <span className="text-2xl font-black text-emerald-700 block mt-1">556 €</span>
+                <span className="text-2xl font-black text-emerald-700 block mt-1">603 €</span>
                 <span className="text-xs text-slate-500 mt-1 block">Dynamische Grenze (§ 8 Abs. 1a SGB IV)</span>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-all hover:border-emerald-200 hover:bg-emerald-50/30">
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Vollzeit 40h / Monat</span>
-                <span className="text-2xl font-black text-slate-900 block mt-1">~ 2.222 €</span>
+                <span className="text-2xl font-black text-slate-900 block mt-1">~ 2.409 €</span>
                 <span className="text-xs text-slate-500 mt-1 block">Brutto bei 173,33 Monatsstunden</span>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-all hover:border-emerald-200 hover:bg-emerald-50/30">
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Netto-Auszahlung</span>
-                <span className="text-2xl font-black text-emerald-700 block mt-1">~ 1.630 €</span>
-                <span className="text-xs text-slate-500 mt-1 block">Steuerklasse 1, keine Kinder (ca. 73,4 %)</span>
+                <span className="text-2xl font-black text-emerald-700 block mt-1">~ 1.720 €</span>
+                <span className="text-xs text-slate-500 mt-1 block">Steuerklasse 1, keine Kinder (ca. 71 %)</span>
               </div>
             </div>
 
@@ -216,13 +216,14 @@ export default function MindestlohnRechnerPage() {
               Minijob-Grenze = (Mindestlohn × 130) ÷ 3 [auf volle Euro gerundet]
             </div>
             <p>
-              Bei einem Mindestlohn von 12,82 Euro ergibt sich: <code className="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 font-mono text-xs">(12,82 € × 130) ÷ 3 = 555,53 €</code>,
-              aufgerundet auf <strong>556 Euro im Monat</strong> (zuvor 538 Euro bei 12,41 Euro Mindestlohn). Minijobber
-              können damit monatlich bis zu <strong>43,37 Stunden</strong> zum Mindestlohn arbeiten, ohne eigene
-              Sozialabgaben oder Steuern zahlen zu müssen.
+              Bei einem Mindestlohn von 13,90 Euro ergibt sich: <code className="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 font-mono text-xs">(13,90 € × 130) ÷ 3 = 602,33 €</code>,
+              aufgerundet auf <strong>603 Euro im Monat</strong> (2025: 556 Euro bei 12,82 Euro Mindestlohn). Minijobber
+              können damit monatlich bis zu <strong>43,38 Stunden</strong> zum Mindestlohn arbeiten. Beiträge zur Kranken-,
+              Pflege- und Arbeitslosenversicherung fallen für sie nicht an; von der Rentenversicherungspflicht können sie
+              sich befreien lassen.
             </p>
             <p>
-              Liegt der monatliche Verdienst zwischen <strong>556,01 Euro und 2.000,00 Euro</strong>, befindet sich der
+              Liegt der monatliche Verdienst zwischen <strong>603,01 Euro und 2.000,00 Euro</strong>, befindet sich der
               Arbeitnehmer im sogenannten <strong>Übergangsbereich (Midijob)</strong>. In dieser Gleitzone steigen die
               Arbeitnehmerbeiträge zur Sozialversicherung gleitend an, während bereits volle Rentenpunkte und ein lückenloser
               Krankenversicherungsschutz erworben werden.
@@ -267,7 +268,7 @@ export default function MindestlohnRechnerPage() {
               Beispielrechnung: 40 Stunden pro Woche mit Mindestlohn
             </h3>
             <p>
-              Für eine reguläre Vollzeitbeschäftigung mit 40 Wochenstunden zum gesetzlichen Mindestlohn von 12,82 Euro
+              Für eine reguläre Vollzeitbeschäftigung mit 40 Wochenstunden zum gesetzlichen Mindestlohn von 13,90 Euro
               gestaltet sich die Abrechnung wie folgt:
             </p>
 
@@ -288,15 +289,15 @@ export default function MindestlohnRechnerPage() {
                   </li>
                   <li className="flex justify-between border-b border-slate-200/80 pb-1.5">
                     <span>Stundenlohn:</span>
-                    <strong className="text-slate-900 font-mono">12,82 €</strong>
+                    <strong className="text-slate-900 font-mono">13,90 €</strong>
                   </li>
                   <li className="flex justify-between pt-1 text-emerald-800 font-bold">
-                    <span>Monatsbrutto (173,33 × 12,82 €):</span>
-                    <span className="font-mono text-base">2.222,13 €</span>
+                    <span>Monatsbrutto (173,33 × 13,90 €):</span>
+                    <span className="font-mono text-base">2.409,29 €</span>
                   </li>
                   <li className="flex justify-between text-xs text-slate-500">
                     <span>Jahresbruttogehalt (12 Monate):</span>
-                    <span className="font-mono">26.665,56 €</span>
+                    <span className="font-mono">28.911,48 €</span>
                   </li>
                 </ul>
               </div>
@@ -309,23 +310,23 @@ export default function MindestlohnRechnerPage() {
                 <ul className="text-xs sm:text-sm text-slate-600 space-y-2">
                   <li className="flex justify-between border-b border-slate-200/80 pb-1.5">
                     <span>Bruttogehalt:</span>
-                    <strong className="text-slate-900 font-mono">2.222,13 €</strong>
+                    <strong className="text-slate-900 font-mono">2.409,29 €</strong>
                   </li>
                   <li className="flex justify-between border-b border-slate-200/80 pb-1.5">
-                    <span>Lohnsteuer (BMF 2026):</span>
-                    <span className="text-slate-700 font-mono">ca. -125,50 €</span>
+                    <span>Lohnsteuer (Tarif 2026):</span>
+                    <span className="text-slate-700 font-mono">ca. -165,67 €</span>
                   </li>
                   <li className="flex justify-between border-b border-slate-200/80 pb-1.5">
                     <span>Sozialabgaben (KV, PV, RV, AV):</span>
-                    <span className="text-slate-700 font-mono">ca. -466,50 €</span>
+                    <span className="text-slate-700 font-mono">ca. -524,02 €</span>
                   </li>
                   <li className="flex justify-between pt-1 text-emerald-800 font-bold">
                     <span>Netto-Auszahlung auf das Konto:</span>
-                    <span className="font-mono text-base">ca. 1.630,13 €</span>
+                    <span className="font-mono text-base">ca. 1.719,60 €</span>
                   </li>
                   <li className="flex justify-between text-xs text-slate-500">
                     <span>Nettoquote vom Brutto:</span>
-                    <span className="font-mono font-semibold">ca. 73,4 %</span>
+                    <span className="font-mono font-semibold">ca. 71,4 %</span>
                   </li>
                 </ul>
               </div>
@@ -351,36 +352,36 @@ export default function MindestlohnRechnerPage() {
                     <td className="py-3 px-4 font-bold text-slate-900">Vollzeit (Standard)</td>
                     <td className="py-3 px-4 font-mono">40 Std.</td>
                     <td className="py-3 px-4 font-mono">173,33 Std.</td>
-                    <td className="py-3 px-4 font-mono font-semibold text-slate-900">2.222,13 €</td>
-                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.630 €</td>
+                    <td className="py-3 px-4 font-mono font-semibold text-slate-900">2.409,29 €</td>
+                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.720 €</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Vollzeit (35h-Woche)</td>
                     <td className="py-3 px-4 font-mono">35 Std.</td>
                     <td className="py-3 px-4 font-mono">151,67 Std.</td>
-                    <td className="py-3 px-4 font-mono font-semibold text-slate-900">1.944,37 €</td>
-                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.480 €</td>
+                    <td className="py-3 px-4 font-mono font-semibold text-slate-900">2.108,21 €</td>
+                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.543 €</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Teilzeit (30h-Woche)</td>
                     <td className="py-3 px-4 font-mono">30 Std.</td>
                     <td className="py-3 px-4 font-mono">130,00 Std.</td>
-                    <td className="py-3 px-4 font-mono font-semibold text-slate-900">1.666,60 €</td>
-                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.305 €</td>
+                    <td className="py-3 px-4 font-mono font-semibold text-slate-900">1.807,00 €</td>
+                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.377 € (Midijob)</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Halbtags (20h-Woche)</td>
                     <td className="py-3 px-4 font-mono">20 Std.</td>
                     <td className="py-3 px-4 font-mono">86,67 Std.</td>
-                    <td className="py-3 px-4 font-mono font-semibold text-slate-900">1.111,07 €</td>
-                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 905 €</td>
+                    <td className="py-3 px-4 font-mono font-semibold text-slate-900">1.204,71 €</td>
+                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.017 € (Midijob)</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Minijob (Geringfügig)</td>
                     <td className="py-3 px-4 font-mono">~ 10 Std.</td>
-                    <td className="py-3 px-4 font-mono">43,37 Std.</td>
-                    <td className="py-3 px-4 font-mono font-semibold text-slate-900">556,00 €</td>
-                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">556,00 € (abgabenfrei)</td>
+                    <td className="py-3 px-4 font-mono">43,38 Std.</td>
+                    <td className="py-3 px-4 font-mono font-semibold text-slate-900">603,00 €</td>
+                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">603,00 € (bei RV-Befreiung)</td>
                   </tr>
                 </tbody>
               </table>
@@ -412,7 +413,7 @@ export default function MindestlohnRechnerPage() {
                   Brutto-Netto-Rechner
                 </Link>
                 , um individuelle Steuerklassen (z. B. Steuerklasse 3 oder 4 für Verheiratete), Freibeträge, Kinderstaffelungen
-                und spezifische Krankenkassen-Zusatzbeiträge zentimetergenau zu ermitteln.
+                und spezifische Krankenkassen-Zusatzbeiträge genau zu ermitteln.
               </p>
             </div>
           </div>

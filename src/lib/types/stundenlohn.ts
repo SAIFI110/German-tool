@@ -52,7 +52,7 @@ export interface StundenlohnResult {
   jahresbruttoErrechnet: number;
   nettoMonatErrechnet: number;
   
-  // Gesetzlicher Mindestlohn-Check (12,82 € in Deutschland 2026)
+  // Gesetzlicher Mindestlohn-Check (13,90 € in Deutschland 2026)
   mindestlohnReferenz: number;
   mindestlohnStatus: "erfuellt" | "unterschritten";
   mindestlohnDifferenz: number;

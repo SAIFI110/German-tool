@@ -15,23 +15,17 @@ import {
   Layers,
   Landmark,
 } from "lucide-react";
-import dynamic from "next/dynamic";
 import { TrustBadgeBar } from "@/components/shared/TrustBadge";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { LiveHeroCalculator } from "@/components/home/LiveHeroCalculator";
-import { type FAQItem } from "@/components/shared/FAQAccordion";
-
-const FAQAccordion = dynamic(
-  () => import("@/components/shared/FAQAccordion").then((mod) => mod.FAQAccordion),
-  { ssr: true }
-);
+import { FAQAccordion, type FAQItem } from "@/components/shared/FAQAccordion";
 import { CalculatorCluster } from "@/components/CalculatorCluster";
 import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
-  title: "Gehalt & Karriere Tools – Kostenlose Finanzrechner für Deutschland 2026",
+  title: { absolute: "Bruttos – Brutto-Netto-Rechner und Gehaltsrechner 2026" },
   description:
-    "Dein zentrales Portal für Lohnsteuer, Gehaltsberechnung, Kündigungsschreiben und Arbeitsrecht in Deutschland. Präzise, DSGVO-konform und aktuell für 2026.",
+    "Dein zentrales Portal für Lohnsteuer, Gehaltsberechnung, Kündigungsschreiben und Arbeitsrecht in Deutschland. Mit den amtlichen Werten für 2026.",
 };
 
 const HOME_FAQS: FAQItem[] = [
@@ -43,7 +37,7 @@ const HOME_FAQS: FAQItem[] = [
   {
     question: "Welche gesetzlichen Abzüge werden 2026 vom Gehalt einbehalten?",
     answer:
-      "Vom Bruttogehalt gehen gesetzliche Steuern sowie vier Sozialversicherungszweige ab. Auf der Steuerseite sind das die progressive Lohnsteuer (14 % bis 45 %), der Solidaritätszuschlag (nur noch bei hohen Einkommen) und ggf. die Kirchensteuer (8 % in BY/BW, sonst 9 %). Bei den Sozialabgaben teilen sich Arbeitnehmer und Arbeitgeber die Rentenversicherung (18,6 %, AN-Anteil: 9,3 %), die Arbeitslosenversicherung (2,6 %, AN-Anteil: 1,3 %), die Krankenversicherung (14,6 % + Ø 2,5 % Zusatzbeitrag, AN-Anteil: 8,55 %) und die Pflegeversicherung (4,0 % Basissatz, AN: 2,0 % bzw. 2,6 % für Kinderlose ab 23 Jahren).",
+      "Vom Bruttogehalt gehen gesetzliche Steuern sowie vier Sozialversicherungszweige ab. Auf der Steuerseite sind das die progressive Lohnsteuer (14 % bis 45 %), der Solidaritätszuschlag (nur noch bei hohen Einkommen) und ggf. die Kirchensteuer (8 % in BY/BW, sonst 9 %). Bei den Sozialabgaben teilen sich Arbeitnehmer und Arbeitgeber die Rentenversicherung (18,6 %, AN-Anteil: 9,3 %), die Arbeitslosenversicherung (2,6 %, AN-Anteil: 1,3 %), die Krankenversicherung (14,6 % + Ø 2,9 % Zusatzbeitrag, AN-Anteil: 8,75 %) und die Pflegeversicherung (3,6 % Basissatz, AN: 1,8 % bzw. 2,4 % für Kinderlose ab 23 Jahren).",
   },
   {
     question: "Wie unterscheiden sich die Steuerklassen 1 bis 6 und welche ist optimal?",
@@ -53,12 +47,12 @@ const HOME_FAQS: FAQItem[] = [
   {
     question: "Was hat sich 2026 bei Steuern und Beitragsbemessungsgrenzen geändert?",
     answer:
-      "Im Steuerjahr 2026 wurde der Grundfreibetrag zur Abmilderung der kalten Progression auf 12.348 € angehoben. Gleichzeitig wurden die Beitragsbemessungsgrenzen (BBG) angepasst: In der gesetzlichen Kranken- und Pflegeversicherung liegt die BBG bundeseinheitlich bei 5.800 € pro Monat (69.600 € jährlich). In der gesetzlichen Renten- und Arbeitslosenversicherung beträgt sie 8.350 € monatlich (100.200 € jährlich). Zudem stieg der durchschnittliche krankenkassenindividuelle Zusatzbeitrag auf ca. 2,5 %.",
+      "Im Steuerjahr 2026 wurde der Grundfreibetrag zur Abmilderung der kalten Progression auf 12.348 € angehoben. Gleichzeitig wurden die Beitragsbemessungsgrenzen (BBG) angepasst: In der gesetzlichen Kranken- und Pflegeversicherung liegt die BBG bundeseinheitlich bei 5.812,50 € pro Monat (69.750 € jährlich). In der gesetzlichen Renten- und Arbeitslosenversicherung beträgt sie 8.450 € monatlich (101.400 € jährlich). Zudem stieg der durchschnittliche Zusatzbeitrag der Krankenkassen von 2,5 % auf 2,9 %.",
   },
   {
     question: "Sind die Berechnungen auf diesem Portal verbindlich und datenschutzkonform?",
     answer:
-      "Alle Berechnungen basieren auf den offiziellen Formeln des Bundesministeriums der Finanzen (BMF) sowie den gesetzlichen Sozialversicherungssätzen für 2026. Sie erfolgen zu 100 % lokal in deinem Webbrowser (Client-side) ohne serverseitige Speicherung sensibler Gehaltsdaten gemäß DSGVO. Die Berechnungen dienen der präzisen Information und Orientierung, ersetzen jedoch keine Rechts- oder Steuerberatung im Einzelfall.",
+      "Die Rechner verwenden den Einkommensteuertarif nach § 32a EStG in der für 2026 geltenden Fassung sowie die amtlichen Sozialversicherungswerte 2026; die Quellen nennen wir auf jeder Seite. Deine Eingaben werden in deinem Browser berechnet und nicht auf unseren Servern gespeichert. Die Ergebnisse sind eine gute Näherung, können aber von deiner Lohnabrechnung abweichen, etwa durch Freibeträge, Einmalzahlungen oder die genaue Vorsorgepauschale. Sie ersetzen keine Steuerberatung.",
   },
 ];
 
@@ -69,9 +63,9 @@ export default function HomeHubPage() {
       title: "Brutto-Netto-Rechner 2026",
       badge: "Beliebt",
       badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
-      kpiTag: "Ø 61% Nettoquote",
+      kpiTag: "Steuerklassen 1 bis 6",
       description:
-        "Berechne dein exaktes monatliches und jährliches Nettogehalt nach den neuesten Werten für Grundfreibetrag, Lohnsteuer, Krankenkassensätze und Pflegeversicherung.",
+        "Berechne dein monatliches und jährliches Nettogehalt nach den neuesten Werten für Grundfreibetrag, Lohnsteuer, Krankenkassensätze und Pflegeversicherung.",
       href: "/brutto-netto-rechner",
       icon: Calculator,
       highlight: true,
@@ -84,24 +78,24 @@ export default function HomeHubPage() {
     {
       id: "kuendigung",
       title: "Kündigungsschreiben-Generator",
-      badge: "Rechtssicher",
+      badge: "§ 622 BGB",
       badgeColor: "bg-blue-100 text-blue-800 border-blue-200",
       kpiTag: "DIN 5008 PDF-Export",
       description:
-        "Rechtssichere Kündigungsvorlagen für Arbeitsverträge mit automatischer Berechnung der gesetzlichen Kündigungsfristen (§ 622 BGB) als druckfertiges PDF.",
+        "Kündigungsvorlagen für Arbeitsverträge mit automatischer Berechnung der gesetzlichen Kündigungsfristen (§ 622 BGB) als druckfertiges PDF.",
       href: "/kuendigungsschreiben-generator",
       icon: FileText,
       highlight: false,
       features: [
         "Fristenrechner nach § 622 BGB",
         "PDF-Export ohne Wasserzeichen",
-        "100% DSGVO-konform im Browser",
+        "Eingaben bleiben im Browser",
       ],
     },
     {
       id: "firmenwagen",
       title: "Firmenwagen-Rechner (1%-Regel)",
-      badge: "Wachstumschance",
+      badge: "E-Auto 2026",
       badgeColor: "bg-teal-100 text-teal-800 border-teal-200",
       kpiTag: "0,25% E-Auto bis 95k",
       description:
@@ -120,7 +114,7 @@ export default function HomeHubPage() {
       title: "Stundenlohn- & Überstundenrechner",
       badge: "Neu 2026",
       badgeColor: "bg-amber-100 text-amber-800 border-amber-200",
-      kpiTag: "Mindestlohn 12,82 €",
+      kpiTag: "Mindestlohn 13,90 €",
       description:
         "Rechne dein Monatsgehalt in einen exakten Stundensatz um und berechne Überstundenzuschläge, Nacht- sowie Sonntagszuschläge steuerfrei.",
       href: "/stundenlohn-rechner",
@@ -189,7 +183,7 @@ export default function HomeHubPage() {
     <div className="min-h-screen bg-slate-50/50 pb-16 sm:pb-24 overflow-x-hidden">
       {/* JSON-LD Unified Schema: WebApplication + FAQPage */}
       <FAQJsonLd
-        name="Gehalt & Karriere Tools Deutschland 2026"
+        name="Bruttos – Gehaltsrechner Deutschland 2026"
         url="https://bruttos.de"
         description="Kostenlose Online-Rechner für Arbeitnehmer in Deutschland: Brutto-Netto-Rechner 2026, Steuerklassen-Ratgeber, Firmenwagenbesteuerung und Fristenrechner."
         faqs={HOME_FAQS}
@@ -212,13 +206,13 @@ export default function HomeHubPage() {
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.12]">
                 Gehalt, Steuern &amp; Recht. <br />
                 <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 bg-clip-text text-transparent">
-                  Präzise auf den Cent berechnet.
+                  Mit den Werten für 2026 berechnet.
                 </span>
               </h1>
 
               <p className="max-w-xl text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed mx-auto lg:mx-0">
-                Kostenlose, bankenunabhängige Online-Rechner für Arbeitnehmer und Fachkräfte in Deutschland.
-                Berechne dein Gehalt 2026, optimiere Lohnsteuerabzüge und erstelle rechtssichere Dokumente in Sekunden.
+                Kostenlose Online-Rechner für Arbeitnehmer und Fachkräfte in Deutschland.
+                Berechne dein Gehalt 2026, optimiere Lohnsteuerabzüge und erstelle Kündigungsschreiben in Sekunden.
               </p>
 
               {/* Action Buttons */}
@@ -244,15 +238,15 @@ export default function HomeHubPage() {
               <div className="pt-3 grid grid-cols-3 gap-2 text-left max-w-lg mx-auto lg:mx-0">
                 <div className="rounded-xl border border-slate-200/70 bg-white/80 p-2.5 shadow-2xs">
                   <span className="text-[10px] text-slate-500 font-semibold block">Gesetzgebung</span>
-                  <span className="text-xs font-bold text-slate-900 block mt-0.5">BMF 2026 verifiziert</span>
+                  <span className="text-xs font-bold text-slate-900 block mt-0.5">Tarif 2026 (§ 32a EStG)</span>
                 </div>
                 <div className="rounded-xl border border-slate-200/70 bg-white/80 p-2.5 shadow-2xs">
                   <span className="text-[10px] text-slate-500 font-semibold block">Datenschutz</span>
-                  <span className="text-xs font-bold text-emerald-800 block mt-0.5">100% DSGVO Browser</span>
+                  <span className="text-xs font-bold text-emerald-800 block mt-0.5">Rechnet im Browser</span>
                 </div>
                 <div className="rounded-xl border border-slate-200/70 bg-white/80 p-2.5 shadow-2xs">
                   <span className="text-[10px] text-slate-500 font-semibold block">Nutzung</span>
-                  <span className="text-xs font-bold text-slate-900 block mt-0.5">100% Kostenlos</span>
+                  <span className="text-xs font-bold text-slate-900 block mt-0.5">Kostenlos</span>
                 </div>
               </div>
             </div>
@@ -401,9 +395,9 @@ export default function HomeHubPage() {
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-700 text-white text-xs font-black shadow-xs mb-3.5">
                 04
               </span>
-              <h3 className="text-sm font-bold text-slate-900 mb-1.5">Cent-genaues Netto</h3>
+              <h3 className="text-sm font-bold text-slate-900 mb-1.5">Netto auf einen Blick</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Sofortige Ausgabe deines Monats- und Jahresnettos, der exakten Nettoquote sowie der tatsächlichen Arbeitgeber-Gesamtkosten.
+                Sofortige Ausgabe deines Monats- und Jahresnettos, der Nettoquote sowie der tatsächlichen Arbeitgeber-Gesamtkosten.
               </p>
             </div>
           </div>
@@ -419,7 +413,7 @@ export default function HomeHubPage() {
                   Neu im Veranlagungsjahr 2026 berücksichtigt
                 </h4>
                 <p className="mt-0.5 text-xs text-emerald-900 leading-relaxed">
-                  Grundfreibetrag auf <strong>12.348 €</strong> erhöht • BBG Krankenversicherung: <strong>5.800 € / Monat</strong> (69.600 € / Jahr) • BBG Rentenversicherung: <strong>8.350 € / Monat</strong> (100.200 € / Jahr) • Ø Zusatzbeitrag: <strong>2,5 %</strong>.
+                  Grundfreibetrag auf <strong>12.348 €</strong> erhöht • BBG Krankenversicherung: <strong>5.812,50 € / Monat</strong> (69.750 € / Jahr) • BBG Rentenversicherung: <strong>8.450 € / Monat</strong> (101.400 € / Jahr) • Ø Zusatzbeitrag: <strong>2,9 %</strong>.
                 </p>
               </div>
             </div>
@@ -479,7 +473,7 @@ export default function HomeHubPage() {
                     <span className="text-rose-600 font-mono text-xs">0 % bzw. bis 5,5 %</span>
                   </div>
                   <p className="text-xs text-slate-600">
-                    Dank hoher Freigrenzen (ca. 19.950 € tarifliche Einkommensteuer bei Alleinstehenden) entfällt der Soli für rund 90 % aller Beschäftigten vollständig. Erst darüber greift er schrittweise bis zum Höchstsatz von 5,5 %.
+                    Dank hoher Freigrenzen (20.350 € Lohn- bzw. Einkommensteuer im Jahr bei Alleinstehenden, 40.700 € bei Zusammenveranlagung) entfällt der Soli für rund 90 % aller Beschäftigten vollständig. Erst darüber greift er schrittweise bis zum Höchstsatz von 5,5 %.
                   </p>
                 </div>
 
@@ -514,7 +508,7 @@ export default function HomeHubPage() {
                     <span className="text-indigo-600 font-mono text-xs">9,3 % (gesamt 18,6 %)</span>
                   </div>
                   <p className="text-xs text-slate-600">
-                    Sichert die spätere gesetzliche Rente. Gedeckelt durch die bundeseinheitliche Beitragsbemessungsgrenze von 8.350 € monatlich (100.200 € im Jahr).
+                    Sichert die spätere gesetzliche Rente. Gedeckelt durch die bundeseinheitliche Beitragsbemessungsgrenze von 8.450 € monatlich (101.400 € im Jahr).
                   </p>
                 </div>
 
@@ -524,7 +518,7 @@ export default function HomeHubPage() {
                     <span className="text-indigo-600 font-mono text-xs">Ø 8,55 % (gesamt 17,1 %)</span>
                   </div>
                   <p className="text-xs text-slate-600">
-                    Allgemeiner Satz von 14,6 % (AN: 7,3 %) zzgl. des kassenindividuellen Zusatzbeitrags (Ø 2,5 %, AN: 1,25 %) bis zur Beitragsbemessungsgrenze von 5.800 € monatlich.
+                    Allgemeiner Satz von 14,6 % (AN: 7,3 %) zzgl. des kassenindividuellen Zusatzbeitrags (Ø 2,9 %, AN: 1,45 %) bis zur Beitragsbemessungsgrenze von 5.812,50 € monatlich.
                   </p>
                 </div>
 
@@ -534,7 +528,7 @@ export default function HomeHubPage() {
                     <span className="text-indigo-600 font-mono text-xs">SPV ab 2,0 % • ALV 1,3 %</span>
                   </div>
                   <p className="text-xs text-slate-600">
-                    Pflegeversicherung: 4,0 % Basissatz (AN: 2,0 %). Kinderlose ab 23 Jahren zahlen +0,6 % Beitragszuschlag (AN: 2,6 %). Arbeitslosenversicherung: 2,6 % gesamt (AN: 1,3 %).
+                    Pflegeversicherung: 3,6 % Basissatz (AN: 1,8 %, in Sachsen 2,3 %). Kinderlose ab 23 Jahren zahlen +0,6 % Beitragszuschlag (AN: 2,4 %), ab dem zweiten Kind sinkt der AN-Anteil um 0,25 % je Kind. Arbeitslosenversicherung: 2,6 % gesamt (AN: 1,3 %).
                   </p>
                 </div>
               </div>

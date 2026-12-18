@@ -29,11 +29,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://bruttos.de"),
   title: {
-    default: "Gehalt & Karriere Tools – Finanz- & Lohnsteuerrechner Deutschland 2026",
-    template: "%s | Gehalt & Karriere Tools",
+    default: "Bruttos – Brutto-Netto-Rechner und Gehaltsrechner 2026",
+    template: "%s | Bruttos",
   },
   description:
-    "Kostenlose Online-Rechner für Arbeitnehmer in Deutschland: Brutto-Netto-Rechner 2026, Kündigungsschreiben-Generator, Firmenwagen-Rechner und Stundenlohn. Präzise und DSGVO-konform.",
+    "Kostenlose Online-Rechner für Arbeitnehmer in Deutschland: Brutto-Netto-Rechner 2026, Kündigungsschreiben-Generator, Firmenwagen-Rechner und Stundenlohn. Mit den amtlichen Werten für 2026.",
   keywords: [
     "Gehaltsrechner",
     "Brutto Netto Rechner 2026",
@@ -42,20 +42,20 @@ export const metadata: Metadata = {
     "Steuerklasse Rechner",
     "Krankenkassen Zusatzbeitrag 2026",
   ],
-  authors: [{ name: "Gehalt & Karriere Redaktion" }],
-  creator: "Gehalt & Karriere Tools",
-  publisher: "Gehalt & Karriere Tools",
+  authors: [{ name: "Bruttos Redaktion" }],
+  creator: "Bruttos",
+  publisher: "Bruttos",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   openGraph: {
-    title: "Gehalt & Karriere Tools – Rechner & Generatoren 2026",
+    title: "Bruttos – Brutto-Netto-Rechner und Gehaltsrechner 2026",
     description:
-      "Präzise Berechnung von Gehalt, Steuern und Sozialabgaben nach deutschem Recht 2026.",
+      "Gehalt, Steuern und Sozialabgaben für 2026 berechnen, mit Quellen zu jedem Wert.",
     url: "https://bruttos.de",
-    siteName: "Gehalt & Karriere Tools",
+    siteName: "Bruttos",
     locale: "de_DE",
     type: "website",
   },

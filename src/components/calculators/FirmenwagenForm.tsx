@@ -52,7 +52,7 @@ export function FirmenwagenForm() {
   const [kirchensteuer, setKirchensteuer] = useState<boolean>(false);
   const [kinderAnzahl, setKinderAnzahl] = useState<number>(0);
   const [krankenversicherung, setKrankenversicherung] = useState<KrankenversicherungType>("gesetzlich");
-  const kvZusatzbeitrag = 2.5;
+  const kvZusatzbeitrag = 2.9;
 
   // Fahrtenbuch (Optional)
   const [showFahrtenbuch, setShowFahrtenbuch] = useState<boolean>(false);

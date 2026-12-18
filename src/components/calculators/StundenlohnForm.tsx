@@ -646,8 +646,8 @@ export function StundenlohnForm() {
             )}
             <span className="font-bold">
               {result.mindestlohnStatus === "erfuellt"
-                ? `Mindestlohn 2026 erfüllt (+${formatEuro(result.grundstundenlohn - result.mindestlohnReferenz)} über 12,82 €)`
-                : `Achtung: Unter Mindestlohn (-${formatEuro(result.mindestlohnDifferenz)} unter 12,82 €)`}
+                ? `Mindestlohn 2026 erfüllt (+${formatEuro(result.grundstundenlohn - result.mindestlohnReferenz)} über 13,90 €)`
+                : `Achtung: Unter Mindestlohn (-${formatEuro(result.mindestlohnDifferenz)} unter 13,90 €)`}
             </span>
           </div>
 

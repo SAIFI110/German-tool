@@ -5,7 +5,7 @@ import { legalConfig } from "@/lib/config/legal";
 import { LegalTodoNotice } from "@/components/legal/LegalTodoNotice";
 
 export const metadata: Metadata = {
-  title: `Impressum – ${legalConfig.siteName}`,
+  title: "Impressum",
   description: "Gesetzliche Anbieterkennzeichnung gemäß § 5 DDG / § 18 MStV.",
   robots: {
     index: false,

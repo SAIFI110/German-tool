@@ -5,7 +5,7 @@ import { legalConfig } from "@/lib/config/legal";
 import { LegalTodoNotice } from "@/components/legal/LegalTodoNotice";
 
 export const metadata: Metadata = {
-  title: `Datenschutzerklärung (DSGVO) – ${legalConfig.siteName}`,
+  title: "Datenschutzerklärung",
   description: "Informationen zur Datenverarbeitung und zum Schutz Ihrer Privatsphäre nach der DSGVO.",
   robots: {
     index: false,

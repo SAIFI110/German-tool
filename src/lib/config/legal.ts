@@ -17,45 +17,46 @@ export interface LegalConfig {
   isConfigured: boolean;
 }
 
-const DEFAULT_COMPANY_NAME = "Musterfirma GmbH";
-const DEFAULT_REPRESENTATIVE = "Max Mustermann";
-const DEFAULT_STREET = "Musterstraße 123";
-const DEFAULT_CITY = "10115 Berlin";
-const DEFAULT_EMAIL = "kontakt@gehalt-karriere-tools.de";
+// Keine erfundenen Musterdaten: Fehlende Pflichtangaben werden sichtbar als Platzhalter
+// angezeigt, bis die NEXT_PUBLIC_LEGAL_* Variablen (z. B. in Vercel) gesetzt sind.
+const missing = (label: string) => `[${label} fehlt]`;
 
-// Read from environment variables with structured fallbacks
-const companyName = process.env.NEXT_PUBLIC_LEGAL_COMPANY_NAME || DEFAULT_COMPANY_NAME;
-const representative = process.env.NEXT_PUBLIC_LEGAL_REPRESENTATIVE || DEFAULT_REPRESENTATIVE;
-const street = process.env.NEXT_PUBLIC_LEGAL_STREET || DEFAULT_STREET;
-const city = process.env.NEXT_PUBLIC_LEGAL_CITY || DEFAULT_CITY;
-const email = process.env.NEXT_PUBLIC_LEGAL_EMAIL || DEFAULT_EMAIL;
+const clean = (value: string | undefined): string | undefined => {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : undefined;
+};
 
-// If any core field is still using the default placeholder, mark isConfigured as false
+// NEXT_PUBLIC_* Variablen werden direkt referenziert, damit Next.js sie beim Build einsetzen kann.
+const companyName = clean(process.env.NEXT_PUBLIC_LEGAL_COMPANY_NAME) ?? missing("Name bzw. Firma");
+const representative = clean(process.env.NEXT_PUBLIC_LEGAL_REPRESENTATIVE);
+const street = clean(process.env.NEXT_PUBLIC_LEGAL_STREET) ?? missing("Straße und Hausnummer");
+const city = clean(process.env.NEXT_PUBLIC_LEGAL_CITY) ?? missing("PLZ und Ort");
+const email = clean(process.env.NEXT_PUBLIC_LEGAL_EMAIL) ?? missing("E-Mail-Adresse");
+
+// Erst wenn alle Pflichtfelder gesetzt sind, verschwindet der Hinweis auf /impressum und /datenschutz
 const isConfigured = Boolean(
-  process.env.NEXT_PUBLIC_LEGAL_COMPANY_NAME &&
-  process.env.NEXT_PUBLIC_LEGAL_REPRESENTATIVE &&
-  process.env.NEXT_PUBLIC_LEGAL_STREET &&
-  process.env.NEXT_PUBLIC_LEGAL_CITY &&
-  process.env.NEXT_PUBLIC_LEGAL_EMAIL
+  clean(process.env.NEXT_PUBLIC_LEGAL_COMPANY_NAME) &&
+  clean(process.env.NEXT_PUBLIC_LEGAL_STREET) &&
+  clean(process.env.NEXT_PUBLIC_LEGAL_CITY) &&
+  clean(process.env.NEXT_PUBLIC_LEGAL_EMAIL)
 );
 
 export const legalConfig: LegalConfig = {
-  siteName: process.env.NEXT_PUBLIC_SITE_NAME || "Gehalt & Karriere Tools Hub",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://bruttos.de",
+  siteName: clean(process.env.NEXT_PUBLIC_SITE_NAME) ?? "Bruttos",
+  siteUrl: clean(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://bruttos.de",
   companyName,
-  legalForm: process.env.NEXT_PUBLIC_LEGAL_FORM || "GmbH",
+  legalForm: clean(process.env.NEXT_PUBLIC_LEGAL_FORM),
   representative,
   street,
   city,
-  country: process.env.NEXT_PUBLIC_LEGAL_COUNTRY || "Deutschland",
+  country: clean(process.env.NEXT_PUBLIC_LEGAL_COUNTRY) ?? "Deutschland",
   email,
-  phone: process.env.NEXT_PUBLIC_LEGAL_PHONE || "+49 (0) 30 12345678",
-  registerCourt: process.env.NEXT_PUBLIC_LEGAL_REGISTER_COURT || "Amtsgericht Charlottenburg (Berlin)",
-  registerNumber: process.env.NEXT_PUBLIC_LEGAL_REGISTER_NUMBER || "HRB 123456 B",
-  vatId: process.env.NEXT_PUBLIC_LEGAL_VAT_ID || "DE 123 456 789",
+  phone: clean(process.env.NEXT_PUBLIC_LEGAL_PHONE),
+  registerCourt: clean(process.env.NEXT_PUBLIC_LEGAL_REGISTER_COURT),
+  registerNumber: clean(process.env.NEXT_PUBLIC_LEGAL_REGISTER_NUMBER),
+  vatId: clean(process.env.NEXT_PUBLIC_LEGAL_VAT_ID),
   contentResponsible:
-    process.env.NEXT_PUBLIC_LEGAL_CONTENT_RESPONSIBLE ||
-    `${representative}, ${street}, ${city}`,
-  privacyEmail: process.env.NEXT_PUBLIC_LEGAL_PRIVACY_EMAIL || email,
+    clean(process.env.NEXT_PUBLIC_LEGAL_CONTENT_RESPONSIBLE) ?? `${companyName}, ${street}, ${city}`,
+  privacyEmail: clean(process.env.NEXT_PUBLIC_LEGAL_PRIVACY_EMAIL) ?? email,
   isConfigured,
 };

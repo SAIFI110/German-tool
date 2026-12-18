@@ -13,22 +13,22 @@ export function Footer() {
                 <Calculator className="h-5 w-5" />
               </div>
               <span className="text-lg font-bold text-white tracking-tight">
-                Gehalt &amp; Karriere Tools
+                Bruttos
               </span>
             </div>
             <p className="text-sm text-slate-400 max-w-md leading-relaxed">
-              Präzise, client-seitige Finanz- und Lohnsteuerrechner für Deutschland, Österreich und die Schweiz.
-              100% datenschutzkonform, ohne Speicherung personenbezogener Daten und stets auf dem neuesten Stand der Gesetzgebung 2026.
+              Kostenlose Gehalts- und Lohnsteuerrechner für Deutschland mit den Werten für 2026.
+              Deine Eingaben werden im Browser berechnet und nicht auf unseren Servern gespeichert.
             </p>
             <div className="flex flex-wrap gap-2 pt-2">
               <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-800 px-2.5 py-1 text-xs font-medium text-emerald-400 border border-slate-700">
-                <ShieldCheck className="h-3.5 w-3.5" /> DSGVO-konform
+                <ShieldCheck className="h-3.5 w-3.5" /> Rechnet im Browser
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 border border-slate-700">
-                EStG 2026 verifiziert
+                Tarif 2026 nach § 32a EStG
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 border border-slate-700">
-                DACH-Fokus (de-DE)
+                Für Deutschland
               </span>
             </div>
           </div>
@@ -80,7 +80,7 @@ export function Footer() {
                   href="/mindestlohn-rechner"
                   className="hover:text-emerald-400 transition-colors text-slate-400 text-xs"
                 >
-                  Mindestlohn-Rechner (12,82 €)
+                  Mindestlohn-Rechner (13,90 €)
                 </Link>
               </li>
               <li>
@@ -130,7 +130,7 @@ export function Footer() {
                   className="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-slate-300"
                 >
                   <Scale className="h-3.5 w-3.5 text-slate-400" />
-                  Impressum (TMG § 5)
+                  Impressum (§ 5 DDG)
                 </Link>
               </li>
               <li>
@@ -153,7 +153,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} Gehalt &amp; Karriere Tools. Alle Rechte vorbehalten.</p>
+          <p>© {new Date().getFullYear()} Bruttos. Alle Rechte vorbehalten.</p>
           <div className="flex gap-4">
             <Link href="/impressum" className="hover:underline">Impressum</Link>
             <Link href="/datenschutz" className="hover:underline">Datenschutz</Link>

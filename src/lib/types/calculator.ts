@@ -32,7 +32,7 @@ export interface BruttoNettoInput {
   hatKinder: boolean;
   kinderAnzahl: number;
   krankenversicherung: KrankenversicherungType;
-  kvZusatzbeitrag: number; // e.g. 2.5%
+  kvZusatzbeitrag: number; // e.g. 2.9% (Durchschnitt 2026)
   pkvMonatsbeitrag?: number; // for private health insurance
   pkvArbeitgeberzuschuss?: boolean;
   steuerfreibetragMonat?: number;

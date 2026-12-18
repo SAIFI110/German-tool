@@ -27,7 +27,7 @@ export function LiveHeroCalculator() {
       kinderAnzahl: 0,
       alter: 30,
       krankenversicherung: "gesetzlich",
-      kvZusatzbeitrag: 2.5,
+      kvZusatzbeitrag: 2.9,
       pkvMonatsbeitrag: 0,
       pkvArbeitgeberzuschuss: true,
       steuerfreibetragMonat: 0,
