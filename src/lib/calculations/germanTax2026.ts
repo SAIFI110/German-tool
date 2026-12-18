@@ -9,14 +9,14 @@ export const TAX_CONSTANTS_2026 = {
   ENTLASTUNGSBETRAG_ALLEINERZIEHENDE: 4260,
   
   // Soli Freigrenzen (jährliche Lohnsteuer)
-  SOLI_FREIGRENZE_SINGLE: 19950,
-  SOLI_FREIGRENZE_VERHEIRATET: 39900,
+  SOLI_FREIGRENZE_SINGLE: 20350, // § 3 Abs. 3 SolzG
+  SOLI_FREIGRENZE_VERHEIRATET: 40700,
   SOLI_SATZ: 0.055, // 5,5%
   SOLI_MILDERUNG_FAKTOR: 0.119, // 11,9% der Differenz zur Freigrenze
 };
 
 /**
- * Berechnet die Einkommensteuer nach dem progressiven deutschen Steuertarif (§ 32a EStG) angepasst an die Eckwerte 2026.
+ * Berechnet die Einkommensteuer nach dem progressiven deutschen Steuertarif (§ 32a EStG) in der ab 2026 geltenden Fassung.
  */
 export function calculateAnnualIncomeTax(taxableIncome: number): number {
   const x = Math.max(0, Math.floor(taxableIncome));
@@ -25,25 +25,26 @@ export function calculateAnnualIncomeTax(taxableIncome: number): number {
     return 0;
   }
 
-  // Zone 2: Progressionszone 1 (12.349 € bis 17.005 €)
-  if (x <= 17005) {
+  // Tarif nach § 32a Abs. 1 EStG ab Veranlagungszeitraum 2026
+  // Zone 2: Progressionszone 1 (12.349 € bis 17.799 €)
+  if (x <= 17799) {
     const y = (x - TAX_CONSTANTS_2026.GRUNDFREIBETRAG) / 10000;
-    return (995.21 * y + 1400) * y;
+    return Math.floor((914.51 * y + 1400) * y);
   }
 
-  // Zone 3: Progressionszone 2 (17.006 € bis 66.760 €)
-  if (x <= 66760) {
-    const z = (x - 17005) / 10000;
-    return (208.85 * z + 2397) * z + 1015.51;
+  // Zone 3: Progressionszone 2 (17.800 € bis 69.878 €)
+  if (x <= 69878) {
+    const z = (x - 17799) / 10000;
+    return Math.floor((173.1 * z + 2397) * z + 1034.87);
   }
 
-  // Zone 4: Proportionalzone 1 (Spitzensteuersatz 42%: 66.761 € bis 277.825 €)
+  // Zone 4: Proportionalzone 1 (Spitzensteuersatz 42 %: 69.879 € bis 277.825 €)
   if (x <= 277825) {
-    return 0.42 * x - 10630.0;
+    return Math.floor(0.42 * x - 11135.63);
   }
 
-  // Zone 5: Proportionalzone 2 (Reichensteuer 45%: ab 277.826 €)
-  return 0.45 * x - 18965.0;
+  // Zone 5: Proportionalzone 2 (Reichensteuer 45 %: ab 277.826 €)
+  return Math.floor(0.45 * x - 19470.38);
 }
 
 /**
