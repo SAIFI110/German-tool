@@ -76,7 +76,7 @@ const MINDESTLOHN_FAQS: FAQItem[] = [
   {
     question: "Wie wird das Mindestlohn-Monatsgehalt bei 40 Stunden Vollzeit berechnet?",
     answer:
-      "Nach der offiziellen BAG-Quartalsformel (Wochenstunden × 13 ÷ 3 = Wochenstunden × 4,3333) ergeben 40 Wochenstunden durchschnittlich 173,33 Arbeitsstunden im Monat. Multipliziert mit dem Mindestlohn von 13,90 Euro errechnet sich ein Monatsbrutto von 2.409,29 Euro. In Steuerklasse 1 (Single, keine Kinder, gesetzlich versichert, Ø-Zusatzbeitrag 2,9 %) verbleiben nach Steuern und Sozialabgaben rund 1.720 Euro netto im Monat.",
+      "Nach der offiziellen BAG-Quartalsformel (Wochenstunden × 13 ÷ 3 = Wochenstunden × 4,3333) ergeben 40 Wochenstunden durchschnittlich 173,33 Arbeitsstunden im Monat. Multipliziert mit dem Mindestlohn von 13,90 Euro errechnet sich ein Monatsbrutto von 2.409,29 Euro. In Steuerklasse 1 (Single, keine Kinder, gesetzlich versichert, Ø-Zusatzbeitrag 2,9 %) verbleiben nach Steuern und Sozialabgaben rund 1.716 Euro netto im Monat.",
   },
   {
     question: "Für wen gilt der Mindestlohn nicht? Welche Ausnahmen gibt es?",
@@ -199,7 +199,7 @@ export default function MindestlohnRechnerPage() {
               </div>
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-all hover:border-emerald-200 hover:bg-emerald-50/30">
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Netto-Auszahlung</span>
-                <span className="text-2xl font-black text-emerald-700 block mt-1">~ 1.720 €</span>
+                <span className="text-2xl font-black text-emerald-700 block mt-1">~ 1.716 €</span>
                 <span className="text-xs text-slate-500 mt-1 block">Steuerklasse 1, keine Kinder (ca. 71 %)</span>
               </div>
             </div>
@@ -314,7 +314,7 @@ export default function MindestlohnRechnerPage() {
                   </li>
                   <li className="flex justify-between border-b border-slate-200/80 pb-1.5">
                     <span>Lohnsteuer (Tarif 2026):</span>
-                    <span className="text-slate-700 font-mono">ca. -165,67 €</span>
+                    <span className="text-slate-700 font-mono">ca. -168,83 €</span>
                   </li>
                   <li className="flex justify-between border-b border-slate-200/80 pb-1.5">
                     <span>Sozialabgaben (KV, PV, RV, AV):</span>
@@ -322,11 +322,11 @@ export default function MindestlohnRechnerPage() {
                   </li>
                   <li className="flex justify-between pt-1 text-emerald-800 font-bold">
                     <span>Netto-Auszahlung auf das Konto:</span>
-                    <span className="font-mono text-base">ca. 1.719,60 €</span>
+                    <span className="font-mono text-base">ca. 1.716,44 €</span>
                   </li>
                   <li className="flex justify-between text-xs text-slate-500">
                     <span>Nettoquote vom Brutto:</span>
-                    <span className="font-mono font-semibold">ca. 71,4 %</span>
+                    <span className="font-mono font-semibold">ca. 71,2 %</span>
                   </li>
                 </ul>
               </div>
@@ -353,21 +353,21 @@ export default function MindestlohnRechnerPage() {
                     <td className="py-3 px-4 font-mono">40 Std.</td>
                     <td className="py-3 px-4 font-mono">173,33 Std.</td>
                     <td className="py-3 px-4 font-mono font-semibold text-slate-900">2.409,29 €</td>
-                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.720 €</td>
+                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.716 €</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Vollzeit (35h-Woche)</td>
                     <td className="py-3 px-4 font-mono">35 Std.</td>
                     <td className="py-3 px-4 font-mono">151,67 Std.</td>
                     <td className="py-3 px-4 font-mono font-semibold text-slate-900">2.108,21 €</td>
-                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.543 €</td>
+                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.541 €</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Teilzeit (30h-Woche)</td>
                     <td className="py-3 px-4 font-mono">30 Std.</td>
                     <td className="py-3 px-4 font-mono">130,00 Std.</td>
                     <td className="py-3 px-4 font-mono font-semibold text-slate-900">1.807,00 €</td>
-                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.377 € (Midijob)</td>
+                    <td className="py-3 px-4 font-mono font-bold text-emerald-700">~ 1.375 € (Midijob)</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Halbtags (20h-Woche)</td>
