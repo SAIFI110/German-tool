@@ -40,7 +40,7 @@ export default function DatenschutzPage() {
           <div className="rounded-2xl bg-emerald-50/80 p-5 border border-emerald-200/80 text-xs sm:text-sm text-emerald-950 mb-6 not-prose space-y-1.5">
             <div className="font-bold flex items-center gap-2 text-emerald-900">
               <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
-              <span>Privatsphäre by Design (100 % Client-Side)</span>
+              <span>Rechner laufen im Browser</span>
             </div>
             <p className="text-emerald-900/90 leading-relaxed text-xs">
               Alle Berechnungen (z.&nbsp;B. Brutto-Netto, Firmenwagen, Kündigungsfristen) finden

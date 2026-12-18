@@ -107,7 +107,7 @@ export default function Steuerklasse3RechnerPage() {
               ✓ Höchste Nettoquote für Paare
             </span>
             <span className="bg-emerald-50 border border-emerald-200 px-3 py-0.5 rounded-full">
-              ✓ BMF-Werte 2026
+              ✓ Werte 2026 mit Quellen
             </span>
           </div>
         </div>

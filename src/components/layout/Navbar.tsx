@@ -97,7 +97,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <div className="hidden md:flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/80 px-2.5 py-1 text-xs font-medium text-emerald-800">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-            <span>2026 BMF</span>
+            <span>Werte 2026</span>
           </div>
 
           <Link

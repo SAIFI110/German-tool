@@ -32,7 +32,7 @@ const HOME_FAQS: FAQItem[] = [
   {
     question: "Wie funktioniert die Berechnung von Brutto zu Netto in Deutschland?",
     answer:
-      "Die Berechnung des Nettogehalts basiert auf dem Bruttoeinkommen abzüglich zweier Hauptblöcke: Steuern (Lohnsteuer, Solidaritätszuschlag, Kirchensteuer) und gesetzliche Sozialversicherungsbeiträge (Kranken-, Pflege-, Renten- und Arbeitslosenversicherung). Unser Rechner berücksichtigt dabei den steuerlichen Grundfreibetrag (12.348 € in 2026), deine individuelle Steuerklasse, das Bundesland, Kinderfreibeträge sowie den spezifischen Zusatzbeitrag deiner Krankenkasse nach den amtlichen Vorgaben des Bundesfinanzministeriums (BMF).",
+      "Die Berechnung des Nettogehalts basiert auf dem Bruttoeinkommen abzüglich zweier Hauptblöcke: Steuern (Lohnsteuer, Solidaritätszuschlag, Kirchensteuer) und gesetzliche Sozialversicherungsbeiträge (Kranken-, Pflege-, Renten- und Arbeitslosenversicherung). Unser Rechner berücksichtigt dabei den steuerlichen Grundfreibetrag (12.348 € in 2026), deine individuelle Steuerklasse, das Bundesland, Kinderfreibeträge sowie den spezifischen Zusatzbeitrag deiner Krankenkasse nach dem Einkommensteuertarif 2026 (§ 32a EStG) und den Regeln für die Lohnsteuer (§ 39b EStG).",
   },
   {
     question: "Welche gesetzlichen Abzüge werden 2026 vom Gehalt einbehalten?",
@@ -97,14 +97,14 @@ export default function HomeHubPage() {
       title: "Firmenwagen-Rechner (1%-Regel)",
       badge: "E-Auto 2026",
       badgeColor: "bg-teal-100 text-teal-800 border-teal-200",
-      kpiTag: "0,25% E-Auto bis 95k",
+      kpiTag: "0,25 % E-Auto bis 100.000 €",
       description:
         "Ermittle den geldwerten Vorteil deines Dienstwagens nach der 1%-Pauschale, 0,5%-Hybridregelung oder 0,25%-Elektroautoförderung inklusive Fahrtenbuch-Vergleich.",
       href: "/firmenwagen-rechner",
       icon: Car,
       highlight: false,
       features: [
-        "1% Verbrenner & 0,25% E-Auto (bis 95k)",
+        "1 % Verbrenner & 0,25 % E-Auto (bis 100.000 €)",
         "Entfernungspauschale & 0,002% Home-Office",
         "Nettolohn-Auswirkung in Echtzeit",
       ],
@@ -355,7 +355,7 @@ export default function HomeHubPage() {
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
               Vom vertraglichen Bruttogehalt bis zum tatsächlichen Auszahlungsbetrag auf deinem Bankkonto: 
-              So berechnet unser System deine Lohnsteuer und Sozialabgaben nach den amtlichen BMF-Vorgaben.
+              So berechnet unser System deine Lohnsteuer und Sozialabgaben nach dem Tarif 2026 und den Beitragssätzen der Sozialversicherung.
             </p>
           </div>
 
@@ -463,7 +463,7 @@ export default function HomeHubPage() {
                     <span className="text-rose-600 font-mono text-xs">14 % – 45 %</span>
                   </div>
                   <p className="text-xs text-slate-600">
-                    Wird direkt vom Arbeitgeber an das Finanzamt abgeführt. Erst Einkünfte oberhalb des jährlichen Grundfreibetrags (12.348 € in 2026) unterliegen der Lohnsteuer. Der Spitzensteuersatz von 42 % greift ab ca. 68.430 € zvE.
+                    Wird direkt vom Arbeitgeber an das Finanzamt abgeführt. Erst Einkünfte oberhalb des jährlichen Grundfreibetrags (12.348 € in 2026) unterliegen der Lohnsteuer. Der Spitzensteuersatz von 42 % greift ab 69.879 € zvE.
                   </p>
                 </div>
 

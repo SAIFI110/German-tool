@@ -110,7 +110,7 @@ export function FirmenwagenForm() {
     { label: "35.000 €", value: 35000 },
     { label: "55.000 €", value: 55000 },
     { label: "75.000 €", value: 75000 },
-    { label: "95.000 €", value: 95000 },
+    { label: "100.000 €", value: 100000 },
   ];
 
   return (
@@ -186,7 +186,7 @@ export function FirmenwagenForm() {
                   <Zap className="h-4 w-4 mb-1 text-emerald-600" />
                   <span className="text-xs font-bold">Elektro (BEV)</span>
                   <span className="text-[10px] font-semibold text-emerald-700 mt-0.5">
-                    {bruttolistenpreis <= 95000 ? "0,25 %" : "0,50 %"}
+                    {bruttolistenpreis <= 100000 ? "0,25 %" : "0,50 %"}
                   </span>
                 </button>
 

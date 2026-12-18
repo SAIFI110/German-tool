@@ -37,7 +37,7 @@ const FAQ_LIST: FAQItem[] = [
   {
     question: "Welche Steuervergünstigungen gelten 2026 für Elektrofahrzeuge und Hybride?",
     answer:
-      "Für reine batterieelektrische Fahrzeuge (BEV) gilt bis zu einem Bruttolistenpreis von 95.000 Euro der besonders günstige Steuersatz von nur 0,25 % monatlich (Wachstumschancengesetz). Über 95.000 Euro greift der Satz von 0,5 %. Extern aufladbare Plug-in-Hybride mit mindestens 80 km elektrischer Reichweite werden ebenfalls mit 0,5 % besteuert.",
+      "Für reine batterieelektrische Fahrzeuge (BEV) gilt bis zu einem Bruttolistenpreis von 100.000 Euro der günstige Satz von 0,25 % monatlich. Diese Grenze gilt für Fahrzeuge, die nach dem 30. Juni 2025 angeschafft wurden; für Anschaffungen von 2024 bis Juni 2025 lag sie bei 70.000 Euro. Darüber greift der Satz von 0,5 %. Extern aufladbare Plug-in-Hybride mit mindestens 80 km elektrischer Reichweite werden ebenfalls mit 0,5 % besteuert.",
   },
   {
     question: "Wie wird der Arbeitsweg (Wohnung zur ersten Tätigkeitsstätte) versteuert?",
@@ -72,7 +72,7 @@ export default function FirmenwagenPage() {
             Berechne den geldwerten Vorteil (1%-Regel) und deinen tatsächlichen Netto-Abzug.
           </p>
           <div className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/60 rounded-full px-3 py-0.5">
-            <span>✓ BMF-konform 2026 • 0,25% E-Auto bis 95k • DSGVO-geschützt</span>
+            <span>✓ Regeln 2026 • 0,25 % E-Auto bis 100.000 € • Rechnet im Browser</span>
           </div>
         </div>
       </section>
@@ -117,7 +117,7 @@ export default function FirmenwagenPage() {
                     Steuersätze 2026
                   </h4>
                   <ul className="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
-                    <li><strong>Reine Elektroautos:</strong> 0,25 % bis 95.000 € BLP (0,5 % darüber)</li>
+                    <li><strong>Reine Elektroautos:</strong> 0,25 % bis 100.000 € BLP (0,5 % darüber, Anschaffung nach 30.06.2025)</li>
                     <li><strong>Plug-in-Hybride:</strong> 0,5 % (mind. 80 km Reichweite)</li>
                     <li><strong>Verbrenner:</strong> 1,0 % des BLP</li>
                   </ul>

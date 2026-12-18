@@ -3,9 +3,9 @@ import { KuendigungForm } from "@/components/calculators/KuendigungForm";
 import { CalculatorCluster } from "@/components/CalculatorCluster";
 
 export const metadata: Metadata = {
-  title: "Kündigungsschreiben Generator 2026 – Arbeitsvertrag rechtssicher kündigen (PDF)",
+  title: "Kündigungsschreiben Generator 2026 – Arbeitsvertrag kündigen (PDF)",
   description:
-    "Kostenloser Kündigungsschreiben-Generator für Arbeitnehmer. Berechne Kündigungsfristen nach § 622 BGB, erstelle ein rechtssicheres Kündigungsschreiben und lade es als druckfertiges PDF herunter.",
+    "Kostenloser Kündigungsschreiben-Generator für Arbeitnehmer. Berechne Kündigungsfristen nach § 622 BGB, erstelle ein Kündigungsschreiben und lade es als druckfertiges PDF herunter.",
   keywords: [
     "Kündigungsschreiben Vorlage",
     "Arbeitsvertrag kündigen",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kündigungsschreiben Generator 2026 – Kostenlos & Rechtssicher",
     description:
-      "Erstelle in wenigen Schritten ein rechtssicheres Kündigungsschreiben mit Fristenberechnung nach § 622 BGB und direktem PDF-Download.",
+      "Erstelle in wenigen Schritten ein Kündigungsschreiben mit Fristenberechnung nach § 622 BGB und direktem PDF-Download.",
     type: "website",
     locale: "de_DE",
   },
@@ -42,7 +42,7 @@ export default function KuendigungPage() {
       "Gesetzliche Kündigungsfristen nach § 622 BGB",
       "DIN 5008 konforme Live-Briefvorschau",
       "Kostenloser PDF-Export ohne Wasserzeichen",
-      "100% DSGVO-konform und clientseitig",
+      "Wird im Browser erstellt, keine Speicherung",
       "Optionen für Arbeitszeugnis und Resturlaub",
     ],
   };
@@ -63,10 +63,10 @@ export default function KuendigungPage() {
             Kündigungsschreiben-Generator
           </h1>
           <p className="mt-1.5 text-xs sm:text-sm text-slate-500">
-            Erstelle ein rechtssicheres Kündigungsschreiben nach § 622 BGB als druckfertiges PDF.
+            Erstelle ein Kündigungsschreiben mit Fristen nach § 622 BGB als druckfertiges PDF.
           </p>
           <div className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/60 rounded-full px-3 py-0.5">
-            <span>✓ § 622 BGB konform • DSGVO-geschützt • Kostenloser PDF-Export</span>
+            <span>✓ Fristen nach § 622 BGB • Im Browser erstellt • Kostenloser PDF-Export</span>
           </div>
         </div>
       </section>

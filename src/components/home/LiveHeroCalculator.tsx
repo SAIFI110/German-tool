@@ -51,7 +51,7 @@ export function LiveHeroCalculator() {
             <span className="text-xs font-bold uppercase tracking-wider text-slate-900 block">
               Live Netto-Vorschau
             </span>
-            <span className="text-[10px] text-slate-500 block">Steuerklasse 1 • BMF 2026</span>
+            <span className="text-[10px] text-slate-500 block">Steuerklasse 1 • Tarif 2026</span>
           </div>
         </div>
 
