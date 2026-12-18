@@ -6,7 +6,7 @@ function round2(val: number): number {
   return Math.round(val * 100) / 100;
 }
 
-export const MINDESTLOHN_2026 = 12.82; // Gesetzlicher Mindestlohn in Deutschland 2026
+export const MINDESTLOHN_2026 = 13.9; // Gesetzlicher Mindestlohn ab 1.1.2026 (Vierte Mindestlohnanpassungsverordnung)
 
 /**
  * Berechnet den Grundstundenlohn nach der BAG- und BUrlG-Standardformel:
@@ -56,7 +56,7 @@ export function calculateStundenlohn(input: StundenlohnInput): StundenlohnResult
   const jahresstunden = wochenstunden * 52;
   const effektiverStundenlohn = round2(jahresstunden > 0 ? jahresbrutto / jahresstunden : 0);
 
-  // 3. Mindestlohn-Check (12,82 €)
+  // 3. Mindestlohn-Check (13,90 €)
   const mindestlohnStatus: "erfuellt" | "unterschritten" =
     grundstundenlohn >= MINDESTLOHN_2026 ? "erfuellt" : "unterschritten";
   const mindestlohnDifferenz = round2(Math.abs(grundstundenlohn - MINDESTLOHN_2026));

@@ -5,6 +5,8 @@ import { BruttoNettoForm } from "@/components/calculators/BruttoNettoForm";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
 import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { SourcesList } from "@/components/shared/SourcesList";
+import { SALARY_SOURCES } from "@/lib/content/sources";
 import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
@@ -46,7 +48,7 @@ const STEUERKLASSE_1_FAQS: FAQItem[] = [
   {
     question: "Muss ich in Steuerklasse 1 Solidaritätszuschlag bezahlen?",
     answer:
-      "Nur bei sehr hohem Einkommen. Der Solidaritätszuschlag fällt für Alleinstehende in Steuerklasse 1 im Jahr 2026 erst an, wenn die tarifliche Einkommensteuer rund 19.950 Euro überschreitet. Das entspricht einem Jahresbruttogehalt von etwa 68.000 bis 70.000 Euro.",
+      "Nur bei sehr hohem Einkommen. Der Solidaritätszuschlag fällt für Alleinstehende in Steuerklasse 1 im Jahr 2026 erst an, wenn die tarifliche Einkommensteuer 20.350 Euro überschreitet (Freigrenze nach § 3 SolZG). Ohne Kinder und mit gesetzlicher Krankenversicherung entspricht das einem Jahresbruttogehalt von rund 92.000 Euro. Oberhalb der Freigrenze steigt der Soli in einer Milderungszone langsam an.",
   },
   {
     question: "Kann ich aus Steuerklasse 1 in eine andere Steuerklasse wechseln?",
@@ -56,7 +58,7 @@ const STEUERKLASSE_1_FAQS: FAQItem[] = [
   {
     question: "Wie viel Prozent Netto bleiben in Steuerklasse 1 durchschnittlich übrig?",
     answer:
-      "In Steuerklasse 1 liegt die Nettoquote bei mittleren Gehältern zwischen 2.500 € und 4.500 € Brutto typischerweise zwischen 60 % und 68 %. Bei niedrigeren Gehältern (z. B. 2.000 €) kann die Nettoquote über 72 % liegen, da der Eingangssteuersatz gering ist.",
+      "In Steuerklasse 1 liegt die Nettoquote bei mittleren Gehältern zwischen 2.500 € und 4.500 € Brutto nach unserer Berechnung (ohne Kinder, ohne Kirchensteuer, Zusatzbeitrag 2,9 %) zwischen rund 64 % und 71 %. Bei 2.000 € Brutto liegt sie bei etwa 74 %, weil der Eingangssteuersatz gering ist.",
   },
 ];
 
@@ -89,14 +91,14 @@ export default function Steuerklasse1RechnerPage() {
 
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight">
             Steuerklasse 1 Rechner 2026: <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 bg-clip-text text-transparent">
+            <span className="text-emerald-700">
               Nettogehalt für Singles berechnen
             </span>
           </h1>
 
           <p className="mt-3 text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Ermittle dein monatliches und jährliches Nettogehalt in Steuerklasse 1. 
-            Mit allen aktuellen Freibeträgen, BMF-Lohnsteuertabellen und Sozialversicherungsbeiträgen für 2026.
+            Mit dem Einkommensteuertarif 2026, der Vorsorgepauschale und den Sozialversicherungsbeiträgen für 2026.
           </p>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-emerald-800">
@@ -107,7 +109,7 @@ export default function Steuerklasse1RechnerPage() {
               ✓ Werbungskostenpauschale 1.230 €
             </span>
             <span className="bg-emerald-50 border border-emerald-200 px-3 py-0.5 rounded-full">
-              ✓ 100% DSGVO-konform
+              ✓ Rechnet im Browser
             </span>
           </div>
         </div>
@@ -154,15 +156,15 @@ export default function Steuerklasse1RechnerPage() {
               </div>
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Ø Nettoquote</span>
-                <span className="text-xl font-black text-slate-900 block mt-1">60% – 70%</span>
-                <span className="text-xs text-slate-500 mt-1 block">Vom monatlichen Bruttogehalt</span>
+                <span className="text-xl font-black text-slate-900 block mt-1">ca. 63 % – 74 %</span>
+                <span className="text-xs text-slate-500 mt-1 block">Bei 2.000 – 5.000 € Brutto</span>
               </div>
             </div>
 
             <p>
               <strong>Wie wird die Lohnsteuer in Steuerklasse 1 berechnet?</strong> Das Finanzamt wendet einen progressiven Steuertarif an.
               Der Eingangssteuersatz startet bei 14 % und steigt kontinuierlich bis zum Spitzensteuersatz von 42 % (greift ab einem zu versteuernden
-              Einkommen von ca. 68.430 Euro im Jahr 2026). Vom Brutto werden vorab die Sozialversicherungsbeiträge (Vorsorgeaufwendungen)
+              Einkommen von 69.879 Euro im Jahr 2026). Vom Brutto werden vorab die Sozialversicherungsbeiträge (Vorsorgeaufwendungen)
               steuerentlastend abgezogen.
             </p>
 
@@ -204,6 +206,8 @@ export default function Steuerklasse1RechnerPage() {
         />
 
         {/* Cross-linking Cluster */}
+        <SourcesList sources={SALARY_SOURCES} />
+
         <CalculatorCluster current="/steuerklasse-1-rechner" />
       </main>
     </div>

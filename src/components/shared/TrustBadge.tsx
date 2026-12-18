@@ -17,8 +17,8 @@ export function TrustBadge({ type = "year", text, className = "" }: TrustBadgePr
     },
     privacy: {
       icon: Lock,
-      label: text || "100% DSGVO",
-      fullLabel: "DSGVO-konform (Im Browser berechnet)",
+      label: text || "Im Browser",
+      fullLabel: "Im Browser berechnet, nichts gespeichert",
       classes: "bg-blue-50/80 text-blue-800 border-blue-200/90",
       iconClass: "text-blue-600",
     },
@@ -31,15 +31,15 @@ export function TrustBadge({ type = "year", text, className = "" }: TrustBadgePr
     },
     verified: {
       icon: ShieldCheck,
-      label: text || "BMF-Werte 2026",
-      fullLabel: "Offizielle BMF-Rechenwerte 2026",
+      label: text || "Werte 2026",
+      fullLabel: "Amtliche Werte 2026 mit Quellen",
       classes: "bg-purple-50/80 text-purple-800 border-purple-200/90",
       iconClass: "text-purple-600",
     },
     free: {
       icon: CheckCircle2,
-      label: text || "100% Kostenlos",
-      fullLabel: "100% Kostenlos & Ohne Anmeldung",
+      label: text || "Kostenlos",
+      fullLabel: "Kostenlos & ohne Anmeldung",
       classes: "bg-teal-50/80 text-teal-800 border-teal-200/90",
       iconClass: "text-teal-600",
     },
@@ -50,7 +50,7 @@ export function TrustBadge({ type = "year", text, className = "" }: TrustBadgePr
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] sm:text-xs font-semibold shadow-2xs backdrop-blur-xs transition-all duration-200 hover:scale-[1.02] ${config.classes} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] sm:text-xs font-semibold ${config.classes} ${className}`}
     >
       <Icon className={`h-3.5 w-3.5 ${config.iconClass}`} />
       <span className="sm:hidden">{config.label}</span>

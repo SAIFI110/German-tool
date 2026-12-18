@@ -1,5 +1,5 @@
-import { BruttoNettoInput, CalculationResult, TaxBreakdown } from "../types/calculator";
-import { calculateSocialSecurity } from "./socialSecurity";
+import { BruttoNettoInput, CalculationResult, SocialSecurityBreakdown, TaxBreakdown } from "../types/calculator";
+import { calculateSocialSecurity, KV_ZUSATZBEITRAG_DURCHSCHNITT_2026 } from "./socialSecurity";
 
 // 2026 Grundfreibetrag und Eckwerte
 export const TAX_CONSTANTS_2026 = {
@@ -9,14 +9,14 @@ export const TAX_CONSTANTS_2026 = {
   ENTLASTUNGSBETRAG_ALLEINERZIEHENDE: 4260,
   
   // Soli Freigrenzen (jährliche Lohnsteuer)
-  SOLI_FREIGRENZE_SINGLE: 19950,
-  SOLI_FREIGRENZE_VERHEIRATET: 39900,
+  SOLI_FREIGRENZE_SINGLE: 20350, // § 3 Abs. 3 SolzG
+  SOLI_FREIGRENZE_VERHEIRATET: 40700,
   SOLI_SATZ: 0.055, // 5,5%
   SOLI_MILDERUNG_FAKTOR: 0.119, // 11,9% der Differenz zur Freigrenze
 };
 
 /**
- * Berechnet die Einkommensteuer nach dem progressiven deutschen Steuertarif (§ 32a EStG) angepasst an die Eckwerte 2026.
+ * Berechnet die Einkommensteuer nach dem progressiven deutschen Steuertarif (§ 32a EStG) in der ab 2026 geltenden Fassung.
  */
 export function calculateAnnualIncomeTax(taxableIncome: number): number {
   const x = Math.max(0, Math.floor(taxableIncome));
@@ -25,48 +25,85 @@ export function calculateAnnualIncomeTax(taxableIncome: number): number {
     return 0;
   }
 
-  // Zone 2: Progressionszone 1 (12.349 € bis 17.005 €)
-  if (x <= 17005) {
+  // Tarif nach § 32a Abs. 1 EStG ab Veranlagungszeitraum 2026
+  // Zone 2: Progressionszone 1 (12.349 € bis 17.799 €)
+  if (x <= 17799) {
     const y = (x - TAX_CONSTANTS_2026.GRUNDFREIBETRAG) / 10000;
-    return (995.21 * y + 1400) * y;
+    return Math.floor((914.51 * y + 1400) * y);
   }
 
-  // Zone 3: Progressionszone 2 (17.006 € bis 66.760 €)
-  if (x <= 66760) {
-    const z = (x - 17005) / 10000;
-    return (208.85 * z + 2397) * z + 1015.51;
+  // Zone 3: Progressionszone 2 (17.800 € bis 69.878 €)
+  if (x <= 69878) {
+    const z = (x - 17799) / 10000;
+    return Math.floor((173.1 * z + 2397) * z + 1034.87);
   }
 
-  // Zone 4: Proportionalzone 1 (Spitzensteuersatz 42%: 66.761 € bis 277.825 €)
+  // Zone 4: Proportionalzone 1 (Spitzensteuersatz 42 %: 69.879 € bis 277.825 €)
   if (x <= 277825) {
-    return 0.42 * x - 10630.0;
+    return Math.floor(0.42 * x - 11135.63);
   }
 
-  // Zone 5: Proportionalzone 2 (Reichensteuer 45%: ab 277.826 €)
-  return 0.45 * x - 18965.0;
+  // Zone 5: Proportionalzone 2 (Reichensteuer 45 %: ab 277.826 €)
+  return Math.floor(0.45 * x - 19470.38);
+}
+
+// Höchstbetrag für Kranken-, Pflege- und Arbeitslosenversicherung in der Vorsorgepauschale (§ 39b Abs. 2 Satz 5 Nr. 3 Buchst. e EStG)
+const VORSORGE_HOECHSTBETRAG_KV_PV_AV = 1900;
+// Ermäßigter allgemeiner Beitragssatz der GKV (§ 243 SGB V): 14,0 %, Arbeitnehmeranteil 7,0 %
+const KV_ERMAESSIGT_HALF = 0.07;
+
+/**
+ * Vorsorgepauschale für den Lohnsteuerabzug 2026 (§ 39b Abs. 2 Satz 5 Nr. 3 EStG):
+ * a) RV-Arbeitnehmeranteil, b) GKV-Anteil mit ermäßigtem Satz plus halbem Zusatzbeitrag,
+ * c) PV-Arbeitnehmeranteil, d) PKV-Beitrag abzüglich AG-Zuschuss (nur I bis V),
+ * e) AV-Arbeitnehmeranteil (nur I bis V), soweit b) bis e) zusammen 1.900 € nicht übersteigen.
+ */
+export function calculateVorsorgepauschale(
+  input: BruttoNettoInput,
+  socialSecurityMonth: SocialSecurityBreakdown
+): number {
+  const rv = socialSecurityMonth.rentenversicherung * 12;
+
+  let kv = 0;
+  let pv = 0;
+  if (input.krankenversicherung === "gesetzlich") {
+    const zusatzHalf = (input.kvZusatzbeitrag || KV_ZUSATZBEITRAG_DURCHSCHNITT_2026) / 100 / 2;
+    // Beitrag mit allgemeinem Satz auf den ermäßigten Satz umrechnen (gleiche Bemessungsgrundlage)
+    kv = socialSecurityMonth.krankenversicherung * 12 * ((KV_ERMAESSIGT_HALF + zusatzHalf) / (0.073 + zusatzHalf));
+    pv = socialSecurityMonth.pflegeversicherung * 12;
+  } else if (input.steuerklasse !== 6) {
+    kv = socialSecurityMonth.krankenversicherung * 12;
+  }
+
+  let kvPvAv = kv + pv;
+  if (input.steuerklasse !== 6) {
+    const av = socialSecurityMonth.arbeitslosenversicherung * 12;
+    kvPvAv += Math.max(0, Math.min(av, VORSORGE_HOECHSTBETRAG_KV_PV_AV - kvPvAv));
+  }
+
+  return Math.ceil(rv + kvPvAv);
 }
 
 /**
- * Ermittelt das zu versteuernde Jahreseinkommen unter Berücksichtigung von Steuerklasse,
- * Werbungskostenpauschale, Sonderausgaben und Vorsorgeaufwendungen.
+ * Ermittelt den zu versteuernden Jahresbetrag für den Lohnsteuerabzug unter Berücksichtigung von Steuerklasse,
+ * Arbeitnehmer-Pauschbetrag, Sonderausgaben-Pauschbetrag und Vorsorgepauschale.
  */
 export function estimateTaxableIncome(
   annualGross: number,
   input: BruttoNettoInput,
-  socialSecurityAnnualAN: number
+  socialSecurityMonth: SocialSecurityBreakdown
 ): number {
   let income = annualGross;
 
-  // 1. Werbungskostenpauschale abziehen
-  income -= TAX_CONSTANTS_2026.WERBUNGSKOSTENPAUSCHALE;
+  // 1. + 2. Arbeitnehmer-Pauschbetrag und Sonderausgaben-Pauschbetrag
+  // (nur in den Steuerklassen I bis V, § 39b Abs. 2 Satz 5 Nr. 1 und 2 EStG)
+  if (input.steuerklasse !== 6) {
+    income -= TAX_CONSTANTS_2026.WERBUNGSKOSTENPAUSCHALE;
+    income -= TAX_CONSTANTS_2026.SONDERAUSGABENPAUSCHALE;
+  }
 
-  // 2. Sonderausgabenpauschale
-  income -= TAX_CONSTANTS_2026.SONDERAUSGABENPAUSCHALE;
-
-  // 3. Vorsorgeaufwendungen (vereinfachter Ansatz der Vorsorgepauschale nach § 39b EStG)
-  // Sozialversicherungsbeiträge des AN sind größtenteils steuerlich absetzbar
-  const deductibleVorsorge = Math.min(socialSecurityAnnualAN * 0.95, 27566);
-  income -= deductibleVorsorge;
+  // 3. Vorsorgepauschale
+  income -= calculateVorsorgepauschale(input, socialSecurityMonth);
 
   // 4. Entlastungsbetrag für Alleinerziehende (Steuerklasse 2)
   if (input.steuerklasse === 2) {
@@ -79,6 +116,41 @@ export function estimateTaxableIncome(
   }
 
   return Math.max(0, income);
+}
+
+// Grenzbeträge für die Steuerklassen V und VI (§ 39b Abs. 2 Satz 7 EStG, Fassung 2026)
+const STKL5_6_W1 = 14071;
+const STKL5_6_W2 = 34939;
+const STKL5_6_W3 = 222260;
+
+function taxClass5And6Base(zvE: number): number {
+  // Zweifacher Unterschiedsbetrag zwischen der Steuer für das 1,25-fache und das 0,75-fache, mindestens 14 %
+  const diff = (calculateAnnualIncomeTax(zvE * 1.25) - calculateAnnualIncomeTax(zvE * 0.75)) * 2;
+  return Math.max(diff, Math.floor(zvE * 0.14));
+}
+
+/**
+ * Jahreslohnsteuer in den Steuerklassen V und VI (§ 39b Abs. 2 Satz 7 EStG).
+ */
+export function calculateWageTaxClass5And6(taxableIncomeAnnual: number): number {
+  const zvE = Math.max(0, Math.floor(taxableIncomeAnnual));
+
+  if (zvE > STKL5_6_W2) {
+    let tax = taxClass5And6Base(STKL5_6_W2);
+    if (zvE > STKL5_6_W3) {
+      tax += (STKL5_6_W3 - STKL5_6_W2) * 0.42 + (zvE - STKL5_6_W3) * 0.45;
+    } else {
+      tax += (zvE - STKL5_6_W2) * 0.42;
+    }
+    return Math.floor(tax);
+  }
+
+  const tax = taxClass5And6Base(zvE);
+  if (zvE > STKL5_6_W1) {
+    const capped = taxClass5And6Base(STKL5_6_W1) + (zvE - STKL5_6_W1) * 0.42;
+    return Math.floor(Math.min(tax, capped));
+  }
+  return tax;
 }
 
 /**
@@ -104,20 +176,10 @@ export function calculateWageTaxByClass(
       return halfTax * 2;
     }
 
-    case 5: {
-      // Gegenstück zu Klasse 3: Höhere Besteuerung (kein Grundfreibetrag, progressiver Start)
-      // Näherung gemäß Lohnsteuertabelle: Steuerklasse 5 zahlt ungefähr 2 * Steuer(zvE) - Steuer(2 * zvE) / 2
-      const baseTax = calculateAnnualIncomeTax(taxableIncomeAnnual);
-      const surcharge = taxableIncomeAnnual * 0.12;
-      return baseTax + surcharge;
-    }
-
-    case 6: {
-      // Zweitkarte: Kein Grundfreibetrag, ab dem 1. Euro voll besteuert (Einstieg bei mind. 14%)
-      const adjustedIncome = taxableIncomeAnnual + TAX_CONSTANTS_2026.GRUNDFREIBETRAG;
-      const baseTax = calculateAnnualIncomeTax(adjustedIncome);
-      return Math.max(taxableIncomeAnnual * 0.14, baseTax);
-    }
+    case 5:
+    case 6:
+      // Steuerklassen V und VI nach § 39b Abs. 2 Satz 7 EStG
+      return calculateWageTaxClass5And6(taxableIncomeAnnual);
 
     default:
       return calculateAnnualIncomeTax(taxableIncomeAnnual);
@@ -188,7 +250,7 @@ export function calculateBruttoNetto(input: BruttoNettoInput): CalculationResult
   };
 
   // 2. Zu versteuerndes Einkommen ermitteln
-  const zvE = estimateTaxableIncome(annualGross, input, socialSecurityAnnualAN);
+  const zvE = estimateTaxableIncome(annualGross, input, socialSecurityMonth);
 
   // 3. Jährliche Steuern berechnen
   const annualWageTax = calculateWageTaxByClass(zvE, input.steuerklasse);

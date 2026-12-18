@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SALARY_AMOUNTS, salaryAmountPath } from "@/lib/content/salaryAmounts";
 
 export interface CalculatorLink {
   href: string;
@@ -7,13 +8,17 @@ export interface CalculatorLink {
 
 export const ALL_CALCULATOR_LINKS: CalculatorLink[] = [
   { href: "/brutto-netto-rechner", label: "Brutto-Netto-Rechner 2026" },
-  { href: "/mindestlohn-rechner", label: "Mindestlohn & Überstunden" },
-  { href: "/stundenlohn-rechner", label: "Stundenlohn berechnen" },
-  { href: "/firmenwagen-rechner", label: "Firmenwagen (1%-Regel)" },
   { href: "/steuerklasse-1-rechner", label: "Steuerklasse 1 Rechner" },
   { href: "/steuerklasse-3-rechner", label: "Steuerklasse 3 Rechner" },
-  { href: "/brutto-netto-3000-euro", label: "3.000 € Brutto Netto" },
-  { href: "/brutto-netto-4000-euro", label: "4.000 € Brutto Netto" },
+  { href: "/steuerklasse-4-rechner", label: "Steuerklasse 4 Rechner" },
+  { href: "/minijob-rechner", label: "Minijob-Rechner" },
+  { href: "/mindestlohn-rechner", label: "Mindestlohn-Rechner" },
+  { href: "/stundenlohn-rechner", label: "Stundenlohn berechnen" },
+  { href: "/firmenwagen-rechner", label: "Firmenwagen (1-%-Regel)" },
+  ...SALARY_AMOUNTS.map((item) => ({
+    href: salaryAmountPath(item.amount),
+    label: `${item.amount.toLocaleString("de-DE")} € Brutto in Netto`,
+  })),
 ];
 
 export default function CalculatorCluster({ current }: { current: string }) {

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { KuendigungData, Kuendigungsart } from "@/lib/types/kuendigung";
 import { formatGermanDate } from "@/lib/calculations/noticePeriodBGB";
-import { generateKuendigungPDF } from "@/lib/pdf/generateKuendigungPDF";
 import { Download, Printer, Copy, Check, FileCheck } from "lucide-react";
 
 interface LetterPreviewProps {
@@ -13,7 +12,9 @@ interface LetterPreviewProps {
 export function LetterPreview({ data }: LetterPreviewProps) {
   const [copied, setCopied] = useState(false);
 
-  const handleDownloadPDF = () => {
+  // jsPDF ist groß und wird erst beim Klick geladen, nicht schon mit der Seite
+  const handleDownloadPDF = async () => {
+    const { generateKuendigungPDF } = await import("@/lib/pdf/generateKuendigungPDF");
     generateKuendigungPDF(data);
   };
 

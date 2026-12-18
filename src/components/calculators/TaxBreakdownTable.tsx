@@ -349,7 +349,7 @@ Arbeitgeberkosten: ${formatEuro(result.arbeitgeberKostenMonat)}`;
       <div className="mt-3 flex items-start gap-2 text-[11px] sm:text-xs text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
         <Info className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
         <span>
-          Berechnungsgrundlage: Eckwerte des Bundesfinanzministeriums (BMF) und der Sozialversicherungsträger für 2026.
+          Berechnungsgrundlage: Einkommensteuertarif 2026 (§ 32a EStG), Vorsorgepauschale (§ 39b EStG) und Beitragssätze der Sozialversicherung 2026. Näherungswerte, keine Steuerberatung.
         </span>
       </div>
     </div>

@@ -1,27 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
-  preload: true,
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
 });
 
 export const viewport: Viewport = {
-  themeColor: "#047857",
+  themeColor: "#0B5C6B",
   width: "device-width",
   initialScale: 1,
 };
@@ -29,11 +21,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://bruttos.de"),
   title: {
-    default: "Gehalt & Karriere Tools – Finanz- & Lohnsteuerrechner Deutschland 2026",
-    template: "%s | Gehalt & Karriere Tools",
+    default: "Bruttos – Brutto-Netto-Rechner und Gehaltsrechner 2026",
+    template: "%s | Bruttos",
   },
   description:
-    "Kostenlose Online-Rechner für Arbeitnehmer in Deutschland: Brutto-Netto-Rechner 2026, Kündigungsschreiben-Generator, Firmenwagen-Rechner und Stundenlohn. Präzise und DSGVO-konform.",
+    "Kostenlose Online-Rechner für Arbeitnehmer in Deutschland: Brutto-Netto-Rechner 2026, Kündigungsschreiben-Generator, Firmenwagen-Rechner und Stundenlohn. Mit den amtlichen Werten für 2026.",
   keywords: [
     "Gehaltsrechner",
     "Brutto Netto Rechner 2026",
@@ -42,20 +34,20 @@ export const metadata: Metadata = {
     "Steuerklasse Rechner",
     "Krankenkassen Zusatzbeitrag 2026",
   ],
-  authors: [{ name: "Gehalt & Karriere Redaktion" }],
-  creator: "Gehalt & Karriere Tools",
-  publisher: "Gehalt & Karriere Tools",
+  authors: [{ name: "Bruttos Redaktion" }],
+  creator: "Bruttos",
+  publisher: "Bruttos",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   openGraph: {
-    title: "Gehalt & Karriere Tools – Rechner & Generatoren 2026",
+    title: "Bruttos – Brutto-Netto-Rechner und Gehaltsrechner 2026",
     description:
-      "Präzise Berechnung von Gehalt, Steuern und Sozialabgaben nach deutschem Recht 2026.",
+      "Gehalt, Steuern und Sozialabgaben für 2026 berechnen, mit Quellen zu jedem Wert.",
     url: "https://bruttos.de",
-    siteName: "Gehalt & Karriere Tools",
+    siteName: "Bruttos",
     locale: "de_DE",
     type: "website",
   },
@@ -81,7 +73,7 @@ export default function RootLayout({
     <html
       lang="de-DE"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden`}
+      className={`${inter.variable} h-full antialiased overflow-x-hidden`}
     >
       <head>
         <meta name="google-site-verification" content="google39e8cf9e9fcb605f" />
@@ -94,7 +86,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-slate-50 text-slate-900 selection:bg-emerald-100 selection:text-emerald-900 font-sans overflow-x-hidden"
+        className="min-h-full flex flex-col bg-[#F6F7F9] text-[#13243A] selection:bg-emerald-100 selection:text-emerald-900 font-sans overflow-x-hidden"
       >
         <Navbar />
         <div className="flex-1">{children}</div>

@@ -27,7 +27,7 @@ export function LiveHeroCalculator() {
       kinderAnzahl: 0,
       alter: 30,
       krankenversicherung: "gesetzlich",
-      kvZusatzbeitrag: 2.5,
+      kvZusatzbeitrag: 2.9,
       pkvMonatsbeitrag: 0,
       pkvArbeitgeberzuschuss: true,
       steuerfreibetragMonat: 0,
@@ -51,12 +51,12 @@ export function LiveHeroCalculator() {
             <span className="text-xs font-bold uppercase tracking-wider text-slate-900 block">
               Live Netto-Vorschau
             </span>
-            <span className="text-[10px] text-slate-500 block">Steuerklasse 1 • BMF 2026</span>
+            <span className="text-[10px] text-slate-500 block">Steuerklasse 1 • Tarif 2026</span>
           </div>
         </div>
 
         <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           <span>Echtzeit-Berechnung</span>
         </div>
       </div>

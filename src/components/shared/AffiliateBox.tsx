@@ -15,8 +15,13 @@ export function AffiliateBox({
   customHeadline,
   customSubtitle,
   ctaText,
-  ctaUrl = "#",
+  ctaUrl,
 }: AffiliateBoxProps) {
+  // Ohne echten Partnerlink keine Werbebox anzeigen (vorher führte der Button auf "#")
+  if (!ctaUrl || ctaUrl === "#") {
+    return null;
+  }
+
   const offers = {
     girokonto: {
       tag: "Gehalt & Finanzen",
@@ -35,7 +40,7 @@ export function AffiliateBox({
       title: customHeadline || "Private Krankenversicherung: Bis zu 2.800 € jährlich sparen",
       description:
         customSubtitle ||
-        "Ab einem Jahreseinkommen über der Versicherungspflichtgrenze (69.600 €) lohnt sich der Wechsel in die PKV mit besseren Leistungen.",
+        "Ab einem Jahreseinkommen über der Versicherungspflichtgrenze (2026: 77.400 €) lohnt sich der Wechsel in die PKV mit besseren Leistungen.",
       cta: ctaText || "Kostenlosen PKV-Vergleich anfordern",
       badge: "Hohes Sparpotenzial",
       perks: ["Chefarztbehandlung & 1-Bett-Zimmer", "Schnellere Facharzttermine", "Altersrückstellungen inklusive"],
@@ -88,7 +93,7 @@ export function AffiliateBox({
             <a
               href={ctaUrl}
               target="_blank"
-              rel="noopener noreferrer nofollow"
+              rel="sponsored noopener noreferrer nofollow"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/30 hover:brightness-110 transition-all"
             >
               <span>{offer.cta}</span>
@@ -135,7 +140,7 @@ export function AffiliateBox({
         <a
           href={ctaUrl}
           target="_blank"
-          rel="noopener noreferrer nofollow"
+          rel="sponsored noopener noreferrer nofollow"
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 py-2.5 px-4 text-xs font-bold text-white hover:bg-emerald-700 transition-colors shadow-xs"
         >
           <span>{offer.cta}</span>

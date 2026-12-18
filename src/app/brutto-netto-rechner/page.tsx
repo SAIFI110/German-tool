@@ -4,6 +4,8 @@ import { BruttoNettoForm } from "@/components/calculators/BruttoNettoForm";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
 import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { SourcesList } from "@/components/shared/SourcesList";
+import { SALARY_SOURCES } from "@/lib/content/sources";
 import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 
@@ -35,7 +37,7 @@ const FAQ_LIST: FAQItem[] = [
   {
     question: "Was ändert sich 2026 bei Steuern und Sozialabgaben in Deutschland?",
     answer:
-      "Für das Veranlagungsjahr 2026 wurde der steuerliche Grundfreibetrag an die Inflation angepasst (12.348 € für Alleinstehende). Gleichzeitig stiegen die Beitragsbemessungsgrenzen der gesetzlichen Kranken- und Pflegeversicherung auf 5.800 € monatlich (69.600 € jährlich) und der Renten- und Arbeitslosenversicherung auf 8.350 € monatlich (100.200 € jährlich). Der durchschnittliche Zusatzbeitrag der Krankenkassen liegt 2026 bei etwa 2,5 %.",
+      "Für das Veranlagungsjahr 2026 wurde der steuerliche Grundfreibetrag an die Inflation angepasst (12.348 € für Alleinstehende). Gleichzeitig stiegen die Beitragsbemessungsgrenzen der gesetzlichen Kranken- und Pflegeversicherung auf 5.812,50 € monatlich (69.750 € jährlich) und der Renten- und Arbeitslosenversicherung auf 8.450 € monatlich (101.400 € jährlich). Der durchschnittliche Zusatzbeitrag der Krankenkassen liegt 2026 bei 2,9 %.",
   },
   {
     question: "Welche Steuerklasse ist 2026 für mich die richtige?",
@@ -45,7 +47,7 @@ const FAQ_LIST: FAQItem[] = [
   {
     question: "Muss ich 2026 noch Solidaritätszuschlag bezahlen?",
     answer:
-      "Rund 90 % der Arbeitnehmer in Deutschland zahlen dank hoher Freigrenzen keinen Solidaritätszuschlag mehr. Für Alleinstehende fällt der Soli 2026 erst ab einer tariflichen Einkommensteuer von ca. 19.950 € an. Bei darüberliegenden Einkommen greift zunächst eine Milderungszone, bevor der volle Satz von 5,5 % greift.",
+      "Rund 90 % der Arbeitnehmer in Deutschland zahlen dank hoher Freigrenzen keinen Solidaritätszuschlag mehr. Für Alleinstehende fällt der Soli 2026 erst ab einer tariflichen Einkommensteuer von mehr als 20.350 € an (bei Zusammenveranlagung 40.700 €). Bei darüberliegenden Einkommen greift zunächst eine Milderungszone, bevor der volle Satz von 5,5 % greift.",
   },
   {
     question: "Wie wirken sich Kinder auf mein Nettogehalt aus?",
@@ -80,7 +82,7 @@ export default function BruttoNettoPage() {
             Berechne dein exaktes Nettogehalt in Echtzeit.
           </p>
           <div className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/60 rounded-full px-3 py-0.5">
-            <span>✓ BMF-konform 2026 • DSGVO-geschützt</span>
+            <span>✓ Werte 2026 mit Quellen • Rechnet im Browser</span>
           </div>
         </div>
       </section>
@@ -142,10 +144,10 @@ export default function BruttoNettoPage() {
                     Gesetzliche Sozialabgaben
                   </h4>
                   <ul className="text-xs text-slate-600 space-y-1 list-disc pl-4">
-                    <li><strong>Rentenversicherung:</strong> 18,6 % (AN-Anteil: 9,3 %) bis 8.350 €/Monat.</li>
+                    <li><strong>Rentenversicherung:</strong> 18,6 % (AN-Anteil: 9,3 %) bis 8.450 €/Monat.</li>
                     <li><strong>Arbeitslosenversicherung:</strong> 2,6 % (AN-Anteil: 1,3 %).</li>
-                    <li><strong>Krankenversicherung:</strong> 14,6 % + Zusatzbeitrag (Ø 2,5 % in 2026).</li>
-                    <li><strong>Pflegeversicherung:</strong> 4,0 % Basis (+ 0,6 % für Kinderlose ab 23 J.).</li>
+                    <li><strong>Krankenversicherung:</strong> 14,6 % + Zusatzbeitrag (Ø 2,9 % in 2026), bis 5.812,50 €/Monat.</li>
+                    <li><strong>Pflegeversicherung:</strong> 3,6 % (AN-Anteil 1,8 %, in Sachsen 2,3 %), + 0,6 % für Kinderlose ab 23 J.</li>
                   </ul>
                 </div>
               </div>
@@ -167,6 +169,8 @@ export default function BruttoNettoPage() {
         <FAQAccordion items={FAQ_LIST} disableSchema={true} />
 
         {/* Cross-linking Cluster */}
+        <SourcesList sources={SALARY_SOURCES} />
+
         <CalculatorCluster current="/brutto-netto-rechner" />
       </main>
     </div>

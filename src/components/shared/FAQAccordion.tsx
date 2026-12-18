@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
 
 export interface FAQItem {
@@ -23,12 +20,6 @@ export function FAQAccordion({
   titleAs = "h3",
   disableSchema = false,
 }: FAQAccordionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggle = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
   // Schema.org FAQPage Structured Data
   const schemaData = {
     "@context": "https://schema.org",
@@ -65,36 +56,20 @@ export function FAQAccordion({
       </div>
 
       <div className="divide-y divide-slate-100">
-        {items.map((item, index) => {
-          const isOpen = openIndex === index;
-          return (
-            <div key={index} className="py-4 first:pt-0 last:pb-0">
-              <button
-                type="button"
-                onClick={() => toggle(index)}
-                className="flex w-full items-center justify-between text-left transition-colors group"
-                aria-expanded={isOpen}
-              >
-                <span className="text-base font-semibold text-slate-900 group-hover:text-emerald-700 pr-4">
-                  {item.question}
-                </span>
-                <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-transform duration-200 ${
-                    isOpen ? "rotate-180 bg-emerald-100 text-emerald-700" : ""
-                  }`}
-                >
-                  <ChevronDown className="h-4 w-4" />
-                </span>
-              </button>
-
-              {isOpen && (
-                <div className="mt-3 text-sm leading-relaxed text-slate-600 pr-8 animate-in fade-in duration-200">
-                  {item.answer}
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {/* Native <details>: alle Antworten stehen im HTML (für Google und ohne JavaScript lesbar) */}
+        {items.map((item, index) => (
+          <details key={index} open={index === 0} className="group py-4 first:pt-0 last:pb-0">
+            <summary className="flex w-full cursor-pointer list-none items-center justify-between text-left transition-colors [&::-webkit-details-marker]:hidden">
+              <span className="text-base font-semibold text-slate-900 group-hover:text-emerald-700 pr-4">
+                {item.question}
+              </span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-transform duration-200 group-open:rotate-180 group-open:bg-emerald-100 group-open:text-emerald-700">
+                <ChevronDown className="h-4 w-4" />
+              </span>
+            </summary>
+            <div className="mt-3 text-sm leading-relaxed text-slate-600 pr-8">{item.answer}</div>
+          </details>
+        ))}
       </div>
     </section>
   );

@@ -3,12 +3,14 @@ import { StundenlohnForm } from "@/components/calculators/StundenlohnForm";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { SourcesList } from "@/components/shared/SourcesList";
+import { SOURCES } from "@/lib/content/sources";
 import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
   title: "Stundenlohn- & Überstundenrechner 2026 – Gehalt, Mindestlohn & § 3b EStG",
   description:
-    "Kostenloser Stundenlohn-Rechner 2026 für Deutschland. Rechne dein Monatsgehalt in einen exakten Stundenlohn um, prüfe den Mindestlohn (12,82 €), berechne Überstundenauszahlungen und steuerfreie Zuschläge.",
+    "Kostenloser Stundenlohn-Rechner 2026 für Deutschland. Rechne dein Monatsgehalt in einen exakten Stundenlohn um, prüfe den Mindestlohn (13,90 €), berechne Überstundenauszahlungen und steuerfreie Zuschläge.",
   keywords: [
     "Stundenlohn Rechner 2026",
     "Monatsgehalt in Stundenlohn umrechnen",
@@ -40,9 +42,9 @@ const FAQ_LIST: FAQItem[] = [
       "Steuerfrei sind: Nachtarbeit (20:00 bis 06:00 Uhr) mit bis zu 25 % (bzw. 40 % für Kernnacht); Sonntagsarbeit mit bis zu 50 %; gesetzliche Feiertage mit bis zu 125 %; und an besonderen Feiertagen (1. Mai, 24.12. ab 14 Uhr, 25. und 26.12.) bis zu 150 %.",
   },
   {
-    question: "Wie wird der Mindestlohn von 12,82 € im Stundenlohnrechner geprüft?",
+    question: "Wie wird der Mindestlohn von 13,90 € im Stundenlohnrechner geprüft?",
     answer:
-      "Der Rechner vergleicht deinen ermittelten Grundstundenlohn automatisch mit der gesetzlichen Lohnuntergrenze von 12,82 Euro brutto für das Jahr 2026. Liegt dein Stundensatz darunter, weist das Tool die Unterschreitung sofort transparent aus.",
+      "Der Rechner vergleicht deinen ermittelten Grundstundenlohn automatisch mit der gesetzlichen Lohnuntergrenze von 13,90 Euro brutto für das Jahr 2026. Liegt dein Stundensatz darunter, weist das Tool die Unterschreitung sofort transparent aus.",
   },
   {
     question: "Was ist der Unterschied zwischen Grundstundenlohn und effektivem Stundenlohn?",
@@ -72,7 +74,7 @@ export default function StundenlohnPage() {
             Rechne dein Monatsgehalt in deinen Stundenlohn um, prüfe den Mindestlohn und berechne Zuschläge.
           </p>
           <div className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/60 rounded-full px-3 py-0.5">
-            <span>✓ § 11 BUrlG &amp; § 3b EStG • Mindestlohn 12,82 € • DSGVO-geschützt</span>
+            <span>✓ § 11 BUrlG &amp; § 3b EStG • Mindestlohn 13,90 € • Rechnet im Browser</span>
           </div>
         </div>
       </section>
@@ -130,7 +132,7 @@ export default function StundenlohnPage() {
                   <ul className="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
                     <li><strong>Steuerfreiheit:</strong> Grundlohn bis max. 50 €/h</li>
                     <li><strong>Beitragsfreiheit SV:</strong> Grundlohn bis max. 25 €/h</li>
-                    <li><strong>Mindestlohn 2026:</strong> Gesetzlich mind. 12,82 €/h</li>
+                    <li><strong>Mindestlohn 2026:</strong> Gesetzlich mind. 13,90 €/h</li>
                   </ul>
                 </div>
               </div>
@@ -147,6 +149,8 @@ export default function StundenlohnPage() {
         />
 
         {/* Cross-linking Cluster */}
+        <SourcesList sources={[SOURCES.mindestlohn]} />
+
         <CalculatorCluster current="/stundenlohn-rechner" />
       </main>
     </div>

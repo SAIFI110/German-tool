@@ -16,16 +16,20 @@ export function roundBLP(blp: number): number {
   return Math.floor(Math.max(0, blp) / 100) * 100;
 }
 
+/** Grenze für die 0,25-%-Regel bei reinen E-Autos (Anschaffung nach dem 30.06.2025). */
+export const E_AUTO_VIERTEL_GRENZE = 100000;
+
 /**
  * Ermittelt den Besteuerungssatz nach deutschem Steuerrecht 2026:
  * - Verbrenner (Benzin / Diesel): 1,0 %
  * - Plug-in Hybrid: 0,5 %
- * - Elektrofahrzeug bis 95.000 €: 0,25 % (Wachstumschancengesetz Höchstgrenze für 2024–2026)
- * - Elektrofahrzeug über 95.000 €: 0,50 %
+ * - Elektrofahrzeug bis 100.000 € Bruttolistenpreis: 0,25 % (§ 6 Abs. 1 Nr. 4 EStG, Grenze für
+ *   Anschaffungen nach dem 30.06.2025; davor 70.000 €)
+ * - Elektrofahrzeug über 100.000 €: 0,50 %
  */
 export function getCarTaxFactor(blp: number, antriebsart: "verbrenner" | "hybrid" | "elektro"): number {
   if (antriebsart === "elektro") {
-    return blp <= 95000 ? 0.0025 : 0.005;
+    return blp <= E_AUTO_VIERTEL_GRENZE ? 0.0025 : 0.005;
   }
   if (antriebsart === "hybrid") {
     return 0.005;
