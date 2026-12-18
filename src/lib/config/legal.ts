@@ -3,7 +3,7 @@ export interface LegalConfig {
   siteUrl: string;
   companyName: string;
   legalForm?: string;
-  representative: string;
+  representative?: string;
   street: string;
   city: string;
   country: string;
