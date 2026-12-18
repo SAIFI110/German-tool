@@ -5,6 +5,8 @@ import { BruttoNettoForm } from "@/components/calculators/BruttoNettoForm";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
 import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { SourcesList } from "@/components/shared/SourcesList";
+import { SALARY_SOURCES } from "@/lib/content/sources";
 import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
@@ -89,7 +91,7 @@ export default function Steuerklasse1RechnerPage() {
 
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight">
             Steuerklasse 1 Rechner 2026: <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 bg-clip-text text-transparent">
+            <span className="text-emerald-700">
               Nettogehalt für Singles berechnen
             </span>
           </h1>
@@ -204,6 +206,8 @@ export default function Steuerklasse1RechnerPage() {
         />
 
         {/* Cross-linking Cluster */}
+        <SourcesList sources={SALARY_SOURCES} />
+
         <CalculatorCluster current="/steuerklasse-1-rechner" />
       </main>
     </div>

@@ -4,6 +4,8 @@ import { BruttoNettoForm } from "@/components/calculators/BruttoNettoForm";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
 import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { SourcesList } from "@/components/shared/SourcesList";
+import { SALARY_SOURCES } from "@/lib/content/sources";
 import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 
@@ -167,6 +169,8 @@ export default function BruttoNettoPage() {
         <FAQAccordion items={FAQ_LIST} disableSchema={true} />
 
         {/* Cross-linking Cluster */}
+        <SourcesList sources={SALARY_SOURCES} />
+
         <CalculatorCluster current="/brutto-netto-rechner" />
       </main>
     </div>

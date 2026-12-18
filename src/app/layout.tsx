@@ -1,27 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
-  preload: true,
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
 });
 
 export const viewport: Viewport = {
-  themeColor: "#047857",
+  themeColor: "#0B5C6B",
   width: "device-width",
   initialScale: 1,
 };
@@ -81,7 +73,7 @@ export default function RootLayout({
     <html
       lang="de-DE"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden`}
+      className={`${inter.variable} h-full antialiased overflow-x-hidden`}
     >
       <head>
         <meta name="google-site-verification" content="google39e8cf9e9fcb605f" />
@@ -94,7 +86,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-slate-50 text-slate-900 selection:bg-emerald-100 selection:text-emerald-900 font-sans overflow-x-hidden"
+        className="min-h-full flex flex-col bg-[#F6F7F9] text-[#13243A] selection:bg-emerald-100 selection:text-emerald-900 font-sans overflow-x-hidden"
       >
         <Navbar />
         <div className="flex-1">{children}</div>

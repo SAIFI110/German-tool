@@ -50,7 +50,7 @@ export function TrustBadge({ type = "year", text, className = "" }: TrustBadgePr
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] sm:text-xs font-semibold shadow-2xs backdrop-blur-xs transition-all duration-200 hover:scale-[1.02] ${config.classes} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] sm:text-xs font-semibold ${config.classes} ${className}`}
     >
       <Icon className={`h-3.5 w-3.5 ${config.iconClass}`} />
       <span className="sm:hidden">{config.label}</span>

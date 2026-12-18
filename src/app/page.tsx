@@ -20,6 +20,8 @@ import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { LiveHeroCalculator } from "@/components/home/LiveHeroCalculator";
 import { FAQAccordion, type FAQItem } from "@/components/shared/FAQAccordion";
 import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { SourcesList } from "@/components/shared/SourcesList";
+import { SALARY_SOURCES } from "@/lib/content/sources";
 import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
@@ -198,14 +200,13 @@ export default function HomeHubPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Hero Column: Copy & Trust (7 cols) */}
             <div className="lg:col-span-7 text-center lg:text-left space-y-4 sm:space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/90 bg-emerald-50/90 px-3.5 py-1 text-xs font-bold text-emerald-800 shadow-2xs animate-float">
-                <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Finanz- &amp; Karriereportal für Deutschland (DACH 2026)</span>
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-800">
+                <span>Gehaltsrechner für Deutschland · Werte 2026</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.12]">
                 Gehalt, Steuern &amp; Recht. <br />
-                <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 bg-clip-text text-transparent">
+                <span className="text-emerald-700">
                   Mit den Werten für 2026 berechnet.
                 </span>
               </h1>
@@ -219,7 +220,7 @@ export default function HomeHubPage() {
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
                 <Link
                   href="/brutto-netto-rechner"
-                  className="group inline-flex items-center gap-2 rounded-2xl bg-emerald-700 hover:bg-emerald-800 px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-emerald-700/25 transition-all duration-200 hover:scale-[1.02] active:scale-95"
+                  className="group inline-flex items-center gap-2 rounded-2xl bg-emerald-700 hover:bg-emerald-800 px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors duration-150"
                 >
                   <Calculator className="h-4 w-4" />
                   <span>Zum Brutto-Netto-Rechner 2026</span>
@@ -230,7 +231,7 @@ export default function HomeHubPage() {
                   href="#tools-directory"
                   className="inline-flex items-center gap-1.5 rounded-2xl bg-white/90 hover:bg-white border border-slate-200 px-5 py-3.5 text-xs sm:text-sm font-bold text-slate-700 shadow-xs hover:border-slate-300 transition-all duration-200 active:scale-95"
                 >
-                  <span>Alle 4 Tools entdecken</span>
+                  <span>Alle Rechner ansehen</span>
                 </a>
               </div>
 
@@ -266,6 +267,30 @@ export default function HomeHubPage() {
 
       {/* Main Container */}
       <main id="tools-directory" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 space-y-16 sm:space-y-24">
+
+        {/* Das Wichtigste für 2026 */}
+        <section aria-labelledby="werte-2026" className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <h2 id="werte-2026" className="text-lg font-bold text-slate-900">
+            Das Wichtigste für 2026
+          </h2>
+          <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {[
+              { term: "Grundfreibetrag", value: "12.348 €" },
+              { term: "Mindestlohn", value: "13,90 €/h" },
+              { term: "Minijob-Grenze", value: "603 €" },
+              { term: "Ø Zusatzbeitrag KV", value: "2,9 %" },
+              { term: "BBG Rente (Monat)", value: "8.450 €" },
+              { term: "BBG Kranken (Monat)", value: "5.812,50 €" },
+            ].map((item) => (
+              <div key={item.term} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <dt className="text-xs font-medium text-slate-500">{item.term}</dt>
+                <dd className="mt-1 text-lg font-bold tabular-nums text-slate-900">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-xs text-slate-500">Die Quellen zu jedem Wert stehen unten auf der Seite.</p>
+        </section>
+
         {/* Main Tool Directory Grid */}
         <section>
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
@@ -292,7 +317,7 @@ export default function HomeHubPage() {
                   <div>
                     {/* Top Bar: Icon, Title & KPI tag */}
                     <div className="flex items-start justify-between gap-3 mb-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-700/20 transition-transform duration-300 group-hover:scale-105">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-700 text-white">
                         <Icon className="h-6 w-6" />
                       </div>
 
@@ -301,7 +326,7 @@ export default function HomeHubPage() {
                           {tool.kpiTag}
                         </span>
                         <span
-                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition-transform duration-200 group-hover:scale-105 ${tool.badgeColor}`}
+                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${tool.badgeColor}`}
                         >
                           {tool.badge}
                         </span>
@@ -618,6 +643,8 @@ export default function HomeHubPage() {
         </section>
 
         {/* Cross-linking Cluster */}
+        <SourcesList sources={SALARY_SOURCES} />
+
         <CalculatorCluster current="/" />
       </main>
     </div>

@@ -3,6 +3,8 @@ import { StundenlohnForm } from "@/components/calculators/StundenlohnForm";
 import { FAQAccordion, FAQItem } from "@/components/shared/FAQAccordion";
 import { AffiliateBox } from "@/components/shared/AffiliateBox";
 import { CalculatorCluster } from "@/components/CalculatorCluster";
+import { SourcesList } from "@/components/shared/SourcesList";
+import { SOURCES } from "@/lib/content/sources";
 import { FAQJsonLd } from "@/components/FAQJsonLd";
 
 export const metadata: Metadata = {
@@ -147,6 +149,8 @@ export default function StundenlohnPage() {
         />
 
         {/* Cross-linking Cluster */}
+        <SourcesList sources={[SOURCES.mindestlohn]} />
+
         <CalculatorCluster current="/stundenlohn-rechner" />
       </main>
     </div>
