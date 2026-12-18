@@ -47,7 +47,6 @@ export function FAQJsonLd({
         ...(description ? { description } : {}),
         applicationCategory: "FinanceApplication",
         operatingSystem: "All",
-        browser: "Requires JavaScript",
         browserRequirements: "Requires JavaScript",
         offers: {
           "@type": "Offer",

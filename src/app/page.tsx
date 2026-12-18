@@ -27,7 +27,8 @@ import { FAQJsonLd } from "@/components/FAQJsonLd";
 export const metadata: Metadata = {
   title: { absolute: "Bruttos – Brutto-Netto-Rechner und Gehaltsrechner 2026" },
   description:
-    "Dein zentrales Portal für Lohnsteuer, Gehaltsberechnung, Kündigungsschreiben und Arbeitsrecht in Deutschland. Mit den amtlichen Werten für 2026.",
+    "Brutto-Netto-Rechner 2026, Steuerklassen, Minijob, Mindestlohn und Firmenwagen: kostenlose Gehaltsrechner für Deutschland mit den amtlichen Werten 2026 und Quellen.",
+  alternates: { canonical: "/" },
 };
 
 const HOME_FAQS: FAQItem[] = [
