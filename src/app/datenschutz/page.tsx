@@ -125,6 +125,28 @@ export default function DatenschutzPage() {
             lit. a bzw. lit. f DSGVO in Verbindung mit Ihrer Auswahl im Cookie-Einwilligungsbanner.
           </p>
 
+          <h3 className="text-sm font-bold text-slate-800 mt-3">Werbung über Google AdSense</h3>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Diese Website kann Werbung über Google AdSense anzeigen. Anbieter ist für Nutzer im Europäischen
+            Wirtschaftsraum die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Das
+            AdSense-Skript wird erst geladen, nachdem Sie im Cookie-Banner „Alle akzeptieren“ gewählt haben.
+            Ohne diese Einwilligung wird keine Verbindung zu Google-Werbediensten aufgebaut und es werden keine
+            Werbe-Cookies gesetzt. Nach Ihrer Einwilligung kann Google Cookies oder ähnliche Technologien
+            verwenden, um Anzeigen auszuliefern und auszuwerten; dabei können Daten wie Ihre IP-Adresse an
+            Google übermittelt und auch in den USA verarbeitet werden. Google LLC ist nach dem EU-US Data Privacy
+            Framework zertifiziert. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und
+            § 25 Abs. 1 TDDDG. Weitere Informationen finden Sie in der Datenschutzerklärung von Google unter
+            policies.google.com/privacy.
+          </p>
+
+          <h3 className="text-sm font-bold text-slate-800 mt-3">Ihre Cookie-Auswahl</h3>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Ihre Auswahl im Cookie-Banner wird im lokalen Speicher (LocalStorage) Ihres Browsers gespeichert,
+            damit wir Sie nicht bei jedem Besuch erneut fragen. Diese Speicherung ist technisch erforderlich
+            (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft
+            widerrufen, indem Sie unten auf der Seite „Cookie-Einstellungen“ öffnen und „Nur essenzielle“ wählen.
+          </p>
+
           <h2 className="text-lg font-bold text-slate-900 mt-6">5. Ihre Rechte als betroffene Person</h2>
           <p className="text-sm text-slate-600 leading-relaxed">
             Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen

@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CookieConsent } from "@/components/layout/CookieConsent";
+import { AdsLoader } from "@/components/layout/AdsLoader";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -77,12 +77,6 @@ export default function RootLayout({
     >
       <head>
         <meta name="google-site-verification" content="google39e8cf9e9fcb605f" />
-        <Script
-          id="adsbygoogle-init"
-          strategy="lazyOnload"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6659313689857906"
-          crossOrigin="anonymous"
-        />
       </head>
       <body
         suppressHydrationWarning
@@ -92,6 +86,7 @@ export default function RootLayout({
         <div className="flex-1">{children}</div>
         <Footer />
         <CookieConsent />
+        <AdsLoader />
       </body>
     </html>
   );

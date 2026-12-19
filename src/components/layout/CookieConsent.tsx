@@ -3,41 +3,52 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ShieldCheck, Cookie, Check, X } from "lucide-react";
+import { CONSENT_OPEN_EVENT, readConsent, writeConsent, type ConsentValue } from "@/lib/consent";
 
 export function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Check if user already consented
-    const consent = localStorage.getItem("dach-cookie-consent");
-    if (!consent) {
+    const open = () => setIsVisible(true);
+    window.addEventListener(CONSENT_OPEN_EVENT, open);
+
+    // Ask only when no choice was made yet. Ads stay off until then.
+    let cleanup: (() => void) | undefined;
+    if (!readConsent()) {
       // Defer banner until idle so it never impacts FCP / LCP
-      if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      if ("requestIdleCallback" in window) {
         const handle = (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(
-          () => setIsVisible(true),
-          { timeout: 3500 }
+          open,
+          { timeout: 1500 }
         );
-        return () => {
+        cleanup = () => {
           if ("cancelIdleCallback" in window) {
             (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(handle);
           }
         };
       } else {
-        const timer = setTimeout(() => setIsVisible(true), 2500);
-        return () => clearTimeout(timer);
+        const timer = setTimeout(open, 1000);
+        cleanup = () => clearTimeout(timer);
       }
     }
+    return () => {
+      window.removeEventListener(CONSENT_OPEN_EVENT, open);
+      cleanup?.();
+    };
   }, []);
 
-  const handleAcceptAll = () => {
-    localStorage.setItem("dach-cookie-consent", "all");
+  const choose = (value: ConsentValue) => {
+    const previous = readConsent();
+    writeConsent(value);
     setIsVisible(false);
+    // Withdrawing consent: reload so the already loaded ad script is gone.
+    if (previous === "all" && value === "essential") {
+      window.location.reload();
+    }
   };
 
-  const handleEssentialOnly = () => {
-    localStorage.setItem("dach-cookie-consent", "essential");
-    setIsVisible(false);
-  };
+  const handleAcceptAll = () => choose("all");
+  const handleEssentialOnly = () => choose("essential");
 
   if (!isVisible) return null;
 
@@ -45,6 +56,7 @@ export function CookieConsent() {
     <div
       role="dialog"
       aria-live="polite"
+      aria-label="Cookie-Einstellungen"
       className="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-50 rounded-2xl border border-slate-200 bg-white/95 p-5 shadow-2xl backdrop-blur transition-all duration-300 animate-in fade-in slide-in-from-bottom-5"
     >
       <div className="flex items-start gap-3">
@@ -66,7 +78,7 @@ export function CookieConsent() {
             </button>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Wir verwenden essenzielle Cookies für den reibungslosen Betrieb der Rechner sowie optionale Cookies für anonymisierte Reichweitenmessung und relevante Affiliate-Angebote gemäß DSGVO.
+            Die Rechner funktionieren ohne Cookies. Mit „Alle akzeptieren“ erlauben Sie zusätzlich Werbung über Google AdSense, die Cookies setzen und Daten an Google übermitteln kann. Ohne Ihre Zustimmung wird keine Werbung geladen. Sie können Ihre Wahl jederzeit unter „Cookie-Einstellungen“ im Seitenfuß ändern.
           </p>
         </div>
       </div>

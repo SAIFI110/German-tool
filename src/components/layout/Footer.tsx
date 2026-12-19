@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/layout/CookieSettingsButton";
 import { Calculator, ShieldCheck, Scale, FileText } from "lucide-react";
 
 export function Footer() {
@@ -186,6 +187,7 @@ export function Footer() {
           <div className="flex gap-4">
             <Link href="/impressum" className="hover:underline">Impressum</Link>
             <Link href="/datenschutz" className="hover:underline">Datenschutz</Link>
+            <CookieSettingsButton className="hover:underline" />
           </div>
         </div>
       </div>
